@@ -92,14 +92,15 @@ export const LATEST_BLOGS = {
   viewAll: { label: 'View all', to: ROUTES.insights },
   // The featured card is the "Round Robin Distribution: Better Alternative to Omni-Channel" article.
   featuredId: 'omni-channel-alternative',
-  // Titles are clipped in the design; only the visible words are reproduced (full titles pending).
-  // Items 4–5 have empty thumbnails in the design (images pending).
+  // Each item links to its article (src/data/articles.js; demo content until approved copy arrives).
+  // `lines` is the title split over the two drawn lines; the first line is clipped at the column edge, as drawn.
+  // Items 4–5 have empty thumbnails in the design; they show their article image until thumbnails are supplied.
   items: [
-    { id: 'weighted-vs-skill-based', title: 'Weighted vs Skill-Based\nFinding Balance', readTime: '4 min read', date: 'Nov 18, 2024', thumb: 1 },
-    { id: 'eliminate-sla-breaches', title: 'How to Eliminate SLA Bre\nCloud', readTime: '5 min read', date: 'Nov 12, 2024', thumb: 2 },
-    { id: 'multi-timezone', title: 'Managing Multi-Timezon\nof-Office Logic', readTime: '6 min read', date: 'Nov 05, 2024', thumb: 3 },
-    { id: 'custom-object-automation', title: 'Automating Custom Obje\nSalesforce', readTime: '4 min read', date: 'Oct 29, 2024', thumb: null },
-    { id: 'zero-egress-security', title: 'Zero-Egress Security & I\nCompliance for RevOps', readTime: '3 min read', date: 'Oct 21, 2024', thumb: null },
+    { id: 'weighted-vs-skill-based', lines: 'Weighted vs Skill-Based Routing:\nFinding Balance', thumb: 1 },
+    { id: 'eliminate-sla-breaches', lines: 'How to Eliminate SLA Breaches in Service\nCloud', thumb: 2 },
+    { id: 'multi-timezone', lines: 'Managing Multi-Timezone Teams with Out-\nof-Office Logic', thumb: 3 },
+    { id: 'custom-object-automation', lines: 'Automating Custom Object Distribution in\nSalesforce', thumb: null },
+    { id: 'zero-egress-security', lines: 'Zero-Egress Security & In-Org\nCompliance for RevOps', thumb: null },
   ],
 };
 

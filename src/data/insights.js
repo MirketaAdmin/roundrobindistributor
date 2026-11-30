@@ -24,33 +24,9 @@ export const CATEGORIES = [
   { id: 'implementation', label: 'Implementation Guides', glyph: implementationGlyph, glyphWidth: 20 },
 ];
 
-/*
-  ASSUMPTION (pending client confirmation): which chip each article belongs to.
-  The design shows each article's category label but does not link labels to chips.
-*/
-export const ARTICLE_TOPICS = {
-  'omni-channel-alternative': [],
-  'lead-distribution': ['workload'],
-  'round-robin-best-practices': ['implementation'],
-};
-
-/*
-  PLACEHOLDER LISTING — exactly as drawn: the three known articles shown twice, an "All Insights 18"
-  count and pagination 1 2 3 … 12. Replace with the real article list when supplied; the count and
-  page numbers then come from the data (see LISTING.pageSize).
-*/
+/* Listing: the real article list (src/data/articles.js), 6 cards per page, "Recent" order.
+   Which chip each article belongs to is its `topics` field there (demo mapping until confirmed). */
 export const LISTING = {
-  placeholder: true,
-  cards: [
-    'omni-channel-alternative',
-    'lead-distribution',
-    'round-robin-best-practices',
-    'omni-channel-alternative',
-    'lead-distribution',
-    'round-robin-best-practices',
-  ],
-  designTotalCount: 18,
-  designTotalPages: 12,
   pageSize: 6,
 };
 

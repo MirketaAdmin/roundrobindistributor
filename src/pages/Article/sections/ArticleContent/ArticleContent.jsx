@@ -1,8 +1,5 @@
 import { useState } from 'react';
-import { ARTICLE } from '../../../../data/article.js';
-import heroImage from '../../../../assets/article/article-hero.webp';
 import figureImage from '../../../../assets/article/figure-availability.webp';
-import authorImage from '../../../../assets/article/author-anchal-gupta.webp';
 import clockIcon from '../../../../assets/article/icon-clock.png';
 import bookmarkIcon from '../../../../assets/article/icon-bookmark.png';
 import shareIcon from '../../../../assets/article/icon-share.png';
@@ -31,10 +28,12 @@ async function shareArticle(setNote) {
   }
 }
 
-export default function ArticleContent() {
+/** Article body for any insight (`article` = ARTICLES[n].content from src/data/articles.js). */
+export default function ArticleContent({ article }) {
   const [saved, setSaved] = useState(false);
   const [note, setNote] = useState('');
-  const { title, author } = ARTICLE;
+  const { title, author } = article;
+  const ARTICLE = article;
 
   return (
     <article className="article-card-main" data-qa="article-content" aria-labelledby="article-title">
@@ -60,7 +59,7 @@ export default function ArticleContent() {
         </h1>
 
         <img
-          src={heroImage}
+          src={ARTICLE.heroImage}
           alt={ARTICLE.heroAlt}
           width="695"
           height="449"
@@ -69,11 +68,18 @@ export default function ArticleContent() {
         />
 
         <div className="article-author">
-          <img src={authorImage} alt="" width="52" height="52" className="article-author__avatar" />
+          {author.photo ? (
+            <img src={author.photo} alt="" width="52" height="52" className="article-author__avatar" />
+          ) : (
+            <span className={`article-author__avatar article-author__avatar--initials article-author__avatar--${author.tone}`} aria-hidden="true">
+              {author.initials}
+            </span>
+          )}
           <p className="article-author__text">
             <span className="article-author__name">{author.name}</span>
             <span className="article-author__role">
-              {author.role} • {author.updated}
+              {author.role}
+              {author.updated && ` • ${author.updated}`}
             </span>
           </p>
           <div className="article-author__actions">
@@ -101,7 +107,7 @@ export default function ArticleContent() {
         </div>
       </header>
 
-      <div className="article-body">
+      <div className={`article-body${ARTICLE.flow ? ' article-body--flow' : ''}`}>
         <p className="article-body__intro">{ARTICLE.intro}</p>
 
         <h2 className="article-body__h2">{ARTICLE.sectionTitle}</h2>

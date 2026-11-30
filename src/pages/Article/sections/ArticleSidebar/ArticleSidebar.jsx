@@ -2,8 +2,8 @@ import { Link } from 'react-router-dom';
 import Button from '../../../../components/Button/Button.jsx';
 import SmartLink from '../../../../components/SmartLink/SmartLink.jsx';
 import InquiryForm from '../../../../components/ContactSection/InquiryForm.jsx';
-import { ARTICLE_LINKS, EXTERNAL_LINKS } from '../../../../config/links.js';
-import { ARTICLES } from '../../../../data/articles.js';
+import { EXTERNAL_LINKS } from '../../../../config/links.js';
+import { ARTICLES_BY_ID, articleHref } from '../../../../data/articles.js';
 import { CONTACT } from '../../../../data/home.js';
 import { CONSULT } from '../../../../data/contact.js';
 import { LATEST_BLOGS, SIDEBAR_INQUIRY } from '../../../../data/article.js';
@@ -18,7 +18,7 @@ import externalLink from '../../../../assets/contact/icon-external-link.png';
 import './ArticleSidebar.css';
 
 const THUMBS = { 1: thumb1, 2: thumb2, 3: thumb3 };
-const FEATURED = ARTICLES.find((article) => article.id === LATEST_BLOGS.featuredId);
+const FEATURED = ARTICLES_BY_ID[LATEST_BLOGS.featuredId];
 // Contact form fields, with the sixth drawn as "Salesforce Edition" in this sidebar.
 const SIDEBAR_FIELDS = [...CONTACT.fields.slice(0, 5), SIDEBAR_INQUIRY.editionField];
 // Same copy as the Contact page card; this card wraps the body naturally (no hard break).
@@ -49,33 +49,35 @@ export default function ArticleSidebar() {
             <span className="latest-featured__category">{FEATURED.category}</span>
           </div>
           <h3 className="latest-featured__title">
-            <SmartLink href={ARTICLE_LINKS[FEATURED.id]} className="latest-featured__link">
+            <SmartLink to={articleHref(FEATURED.id)} className="latest-featured__link">
               {FEATURED.title}
             </SmartLink>
           </h3>
         </article>
 
         <ul className="latest__list">
-          {LATEST_BLOGS.items.map((item) => (
-            <li key={item.id} className="latest-item">
-              <span className="latest-item__thumb">
-                {item.thumb && <img src={THUMBS[item.thumb]} alt="" width="48" height="48" loading="lazy" />}
-              </span>
-              <span className="latest-item__text">
-                {/* Blog URLs pending from client */}
-                <SmartLink href={null} className="latest-item__title">
-                  {item.title}
-                </SmartLink>
-                <span className="latest-item__meta">
-                  {item.readTime}
-                  <span aria-hidden="true" className="latest-item__dot">
-                    •
-                  </span>
-                  {item.date}
+          {LATEST_BLOGS.items.map((item) => {
+            const article = ARTICLES_BY_ID[item.id];
+            return (
+              <li key={item.id} className="latest-item">
+                <span className={`latest-item__thumb${item.thumb ? '' : ' latest-item__thumb--cover'}`}>
+                  <img src={item.thumb ? THUMBS[item.thumb] : article.image} alt="" width="48" height="48" loading="lazy" />
                 </span>
-              </span>
-            </li>
-          ))}
+                <span className="latest-item__text">
+                  <SmartLink to={articleHref(item.id)} className="latest-item__title" aria-label={article.title}>
+                    {item.lines}
+                  </SmartLink>
+                  <span className="latest-item__meta">
+                    {article.readTime}
+                    <span aria-hidden="true" className="latest-item__dot">
+                      •
+                    </span>
+                    {article.date}
+                  </span>
+                </span>
+              </li>
+            );
+          })}
         </ul>
       </section>
 

@@ -127,6 +127,18 @@ const plays = await h.$$eval('.ratings__play', (bs) => bs.map((b) => b.disabled)
 ok('video buttons disabled until URLs are supplied', plays.length === 3 && plays.every(Boolean));
 ok('video dialog closed by default', !(await h.$eval('dialog.video-modal', (d) => d.open)));
 
+// Fairness, Speed, and Control cards (updated frame): 4 / 3 / 3 items shown, "Read More" reveals the rest
+const shownItems = await h.$$eval('.pillars__card', (cards) => cards.map((c) => [...c.querySelectorAll('.pillars__item')].filter((li) => li.offsetParent !== null).length).join());
+ok('pillar cards show 4 / 3 / 3 items as drawn', shownItems === '4,3,3', shownItems);
+const more = h.locator('.pillars__more').first();
+ok('"Read More" collapsed by default', (await more.getAttribute('aria-expanded')) === 'false' && (await more.textContent()).trim() === 'Read More');
+await more.click();
+ok('"Read More" reveals the remaining Fairness item (Open-Record Limits)', (await more.getAttribute('aria-expanded')) === 'true'
+  && (await h.isVisible('.pillars__card >> nth=0 >> text=Open-Record Limits')) && (await more.textContent()).trim() === 'Read Less');
+await more.press('Enter');
+ok('"Read Less" collapses again (keyboard)', (await more.getAttribute('aria-expanded')) === 'false' && !(await h.isVisible('.pillars__card >> nth=0 >> text=Open-Record Limits')));
+ok('"14+ Years" shows the new illustration', await h.$eval('.heritage__image', (img) => img.complete && img.naturalWidth === 466));
+
 // Inquiry form
 await h.click('.inquiry__submit');
 const invalid = await h.$$eval('.inquiry [aria-invalid="true"]', (els) => els.map((el) => el.dataset.field));
@@ -494,7 +506,9 @@ for (const w of [320, 390, 768, 1024, 1440]) {
 await m.goto(BASE + '/does-not-exist', { waitUntil: 'networkidle' });
 ok('unknown route renders 404', (await m.textContent('h1')) === 'Page not found');
 ok('404 is noindex', (await m.getAttribute('meta[name=robots]', 'content')).includes('noindex'));
-ok('no console errors', errors.length === 0, errors.join(' | '));
+// Third-party noise we don't control: Chrome logs Google's own report-only CSP notice from the reCAPTCHA frame.
+const siteErrors = errors.filter((e) => !/Framing 'https:\/\/www\.google\.com\/' violates the following report-only/.test(e));
+ok('no console errors', siteErrors.length === 0, siteErrors.join(' | '));
 
 console.log('\n' + results.join('\n'));
 await b.close();

@@ -2,7 +2,8 @@ import Icon from '../../../../components/Icon/Icon.jsx';
 import SectionHeading from '../../../../components/SectionHeading/SectionHeading.jsx';
 import Pill from '../../../../components/Pill/Pill.jsx';
 import SmartLink from '../../../../components/SmartLink/SmartLink.jsx';
-import { ARTICLE_LINKS, SECTION_IDS } from '../../../../config/links.js';
+import { SECTION_IDS } from '../../../../config/links.js';
+import { articleHref } from '../../../../data/articles.js';
 import { COMPARISON } from '../../../../data/home.js';
 import './Comparison.css';
 
@@ -51,8 +52,8 @@ export default function Comparison() {
         </div>
 
         <p className="comparison__more">
-          {/* Article URL pending from client — see ARTICLE_LINKS */}
-          <SmartLink href={ARTICLE_LINKS['omni-channel-alternative']} className="comparison__link">
+          {/* Opens the Omni-Channel article (client: "redirect anywhere or remove") */}
+          <SmartLink to={articleHref('omni-channel-alternative')} className="comparison__link">
             {COMPARISON.link}
             <Icon name="ArrowRight" className="comparison__link-icon" />
           </SmartLink>

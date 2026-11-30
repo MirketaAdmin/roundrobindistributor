@@ -4,10 +4,12 @@
   (aria-disabled, no href) — never href="#".
 */
 export const EXTERNAL_LINKS = {
-  appExchange: null,
+  // Supplied by the client (2026-11-30): every "View on AppExchange" / "Explore AppExchange Listing" button
+  appExchange: 'https://appexchange.salesforce.com/appxListingDetail?listingId=a0N3000000DpgwTEAR',
   bookDemo: null, // until set, "Book a Demo" scrolls to the inquiry form
   mirketa: null, // About page "Explore Mirketa"
-  pricingDetails: null, // Home Pricing "See Pricing" (detailed pricing page / AppExchange pricing tab)
+  // Home Pricing "See Pricing" → the AppExchange listing (client decision)
+  pricingDetails: 'https://appexchange.salesforce.com/appxListingDetail?listingId=a0N3000000DpgwTEAR',
 };
 
 /* Site routes */
@@ -25,12 +27,7 @@ export const ROUTES = {
 /* Article detail URL for a slug (src/data/article.js). */
 export const articlePath = (slug) => `${ROUTES.insights}/${slug}`;
 
-/* Article URLs, keyed by the article id in src/data/home.js */
-export const ARTICLE_LINKS = {
-  'omni-channel-alternative': null,
-  'lead-distribution': null,
-  'round-robin-best-practices': null,
-};
+/* Article URLs: see articleHref() in src/data/articles.js (/insights/<slug>). */
 
 /* Video URLs (YouTube/Vimeo embed URL or .mp4), keyed by the video id in src/data/home.js */
 export const VIDEO_LINKS = {

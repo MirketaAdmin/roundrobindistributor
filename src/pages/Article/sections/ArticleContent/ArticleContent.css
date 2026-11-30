@@ -81,6 +81,8 @@
   width: 695px;
   max-width: 100%;
   height: auto;
+  aspect-ratio: 695 / 449;
+  object-fit: cover; /* demo articles reuse images of other proportions */
   margin-top: 25px;
   border-radius: var(--radius-card-sm);
 }
@@ -98,6 +100,7 @@
 
 .article-author__avatar {
   flex: none;
+  object-fit: cover;
   margin-left: -2px; /* avatar sits 2px outside the text column, as drawn */
   border-radius: 50%;
 }
@@ -177,6 +180,22 @@
 .article-author__note:empty {
   display: none;
 }
+
+/* Initials avatar for authors without a photo (same tones as the insight cards) */
+.article-author__avatar--initials {
+  display: grid;
+  width: 52px;
+  height: 52px;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--rrd-white);
+}
+
+.article-author__avatar--primary { background: var(--rrd-primary); }
+.article-author__avatar--slate { background: var(--rrd-text-slate); }
+.article-author__avatar--navy { background: var(--rrd-primary-pressed); }
 
 /* ---------- Body ---------- */
 .article-body {

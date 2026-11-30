@@ -1,88 +1,151 @@
-/* Measured: 3 columns (368px, gap 32); 2px tone underline; cards stretch so all columns end level. */
+/* Measured on the updated homepage frame (second "Fairness, Speed, and Control" section, 709px):
+   heading as before; three 373×457 #f2f9fe cards (gap 25, r24, padding 24/25/26) with a 47px #e3f2fc tile,
+   22/30 title, check-mark items (15px/600 title, 14/20 #476274 body, 17px apart) and a "Read More ↓" link.
+   Cards stretch to the tallest; "Read More" follows the content. */
 .pillars {
-  padding: 60px 0 61px;
+  padding: 60px 0 60px;
   background: var(--rrd-white);
 }
 
 .pillars__grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 32px;
-  margin-top: 63px;
+  align-items: stretch;
+  gap: 25px;
+  margin-top: 48px;
 }
 
-.pillars__column {
+.pillars__card {
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
+  padding: 24px 25px 26px;
+  border-radius: var(--radius-2xl);
+  background: var(--rrd-surface);
 }
 
 .pillars__head {
-  padding-bottom: 9px;
-  border-bottom: 2px solid currentColor;
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
-.pillars__column--blue { color: var(--rrd-primary-pressed); }
-.pillars__column--green { color: var(--rrd-success); }
-.pillars__column--slate { color: var(--rrd-text-slate); }
+.pillars__tile {
+  display: grid;
+  flex: none;
+  width: 47px;
+  height: 47px;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--rrd-tint);
+}
 
-.pillars__label {
-  font-size: var(--fs-overline);
-  font-weight: 700;
-  line-height: var(--lh-overline);
-  letter-spacing: 0.9px;
-  text-transform: uppercase;
+.pillars__tile img {
+  display: block;
 }
 
 .pillars__title {
-  margin-top: 6px;
   font-size: var(--fs-h4);
   font-weight: 600;
   line-height: var(--lh-h4);
-  max-width: 360px; /* reproduces the Figma line breaks (A wraps, C fits two lines) */
   letter-spacing: -0.2px;
   color: var(--rrd-heading);
 }
 
 .pillars__list {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: 16px;
-  margin: 16px 0 0;
+  display: grid;
+  gap: 17px;
+  margin: 25px 0 0;
   padding: 0;
   list-style: none;
 }
 
-.pillars__card {
-  flex: 1 1 0; /* Figma: equal-height cards per column; the tallest column stays content-sized */
-  padding: 17px 16px;
-  border: 1px solid var(--rrd-border);
-  border-radius: 12px;
-  background: var(--rrd-lavender-card);
+.pillars__list--more {
+  margin-top: 17px;
 }
 
-.pillars__card-title {
-  font-size: 16px;
+.pillars__list--more[hidden] {
+  display: none;
+}
+
+.pillars__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.pillars__check {
+  display: block;
+  flex: none;
+  margin: -1px 0 0 -2px; /* glyph image carries a 2px margin */
+}
+
+.pillars__item-title {
+  display: block;
+  font-size: 15px;
   font-weight: 600;
-  line-height: 22px;
+  line-height: 20px;
   color: var(--rrd-heading);
 }
 
-.pillars__card-body {
-  margin-top: 4px;
+.pillars__item-body {
+  display: block;
+  margin-top: -1px;
   font-size: var(--fs-body);
   line-height: 20px;
-  color: var(--rrd-text);
+  letter-spacing: 0.2px; /* Manrope tracking that matches the Figma line lengths */
+  color: var(--rrd-text-slate);
+}
+
+.pillars__more {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: var(--fs-body);
+  font-weight: 700;
+  line-height: 20px;
+  color: var(--rrd-primary-pressed);
+  cursor: pointer;
+  transition: color var(--ease-ui);
+}
+
+.pillars__more-icon {
+  display: block;
+  transition: transform var(--ease-ui);
+}
+
+.pillars__more.is-open .pillars__more-icon {
+  transform: rotate(180deg);
+}
+
+@media (hover: hover) {
+  .pillars__more:hover {
+    color: var(--rrd-primary);
+  }
+}
+
+/* Drawn line breaks hold only at the drawn card width (non-breaking "\n"s collapse to spaces below) */
+@media (min-width: 1200px) {
+  .pillars__title,
+  .pillars__item-body {
+    white-space: pre-line;
+  }
 }
 
 @media (max-width: 1023px) {
-  .pillars__title {
-    max-width: none;
-  }
-
   .pillars__grid {
     grid-template-columns: minmax(0, 1fr);
-    gap: 40px;
+    gap: 20px;
     margin-top: 40px;
+  }
+}
+
+@media (max-width: 639px) {
+  .pillars__card {
+    padding: 24px 20px;
   }
 }

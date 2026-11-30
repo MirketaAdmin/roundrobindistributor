@@ -119,9 +119,11 @@
   border-radius: var(--radius-control);
 }
 
-/* thumbnails not supplied yet render as the drawn empty frame */
-.latest-item__thumb:empty {
-  border: 1px solid #eef2f6;
+/* Items 4–5 have no drawn thumbnail: their article image, cropped to the square */
+.latest-item__thumb--cover img {
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
 }
 
 .latest-item__thumb img {

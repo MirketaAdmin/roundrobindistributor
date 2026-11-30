@@ -1,5 +1,6 @@
 /* Measured on the Insights frame: section y548–1824 (white); shared article cards in 2 rows;
-   pagination centred — 40px pages (gap 4), 28px ellipsis, 26×31 prev/next pills 8px out. */
+   pagination centred — 40px pages (gap 4), 28px ellipsis, 26×31 prev/next pills 8px out.
+   Pages and prev/next are real buttons now (real article list, 6 per page). */
 .insights-list {
   min-height: 1277px;
   padding: 30px 0 60px;
@@ -37,11 +38,21 @@
 
 .pager__page {
   width: 40px;
+  padding: 0;
+  border: 0;
   border-radius: var(--radius-pill);
+  background: none;
+  cursor: pointer;
+  transition: background-color var(--ease-ui), color var(--ease-ui);
 }
 
-.pager__page[aria-disabled='true'] {
-  cursor: not-allowed;
+.pager__page:not(.is-current):hover {
+  background: var(--rrd-lavender-card);
+  color: var(--rrd-primary-pressed);
+}
+
+.pager__page.is-current {
+  cursor: default;
 }
 
 .pager__page.is-current {
@@ -61,10 +72,21 @@
   width: 26px;
   height: 31px;
   margin: 0 4px;
+  padding: 0;
   border: 1px solid #eef0f3;
   border-radius: var(--radius-pill);
   background: var(--rrd-white);
+  cursor: pointer;
+  transition: border-color var(--ease-ui);
+}
+
+.pager__step:not(:disabled):hover {
+  border-color: var(--rrd-sky);
+}
+
+.pager__step:disabled {
   cursor: not-allowed;
+  opacity: 0.5;
 }
 
 .pager__step img {

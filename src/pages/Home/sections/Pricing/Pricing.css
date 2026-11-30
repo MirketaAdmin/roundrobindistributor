@@ -1,4 +1,5 @@
-/* Measured: 1px top rule; 4 plans 270×297 (gap 30, r14); featured 2px primary border + badge. */
+/* Measured: 1px top rule; 4 plans 270×297 (gap 30, r14); featured 2px primary border + badge.
+   The 2px frame is now the moving highlight (::after), starting on the featured plan. */
 .pricing {
   padding: 62px 0 61px;
   border-top: 1px solid #e3eff8;
@@ -40,14 +41,32 @@
   background: var(--rrd-white);
 }
 
+/* The featured plan keeps the base 1px frame (+1px padding) so the moving highlight never shifts layout;
+   at rest the highlight sits on it, which reproduces the drawn 2px Primary frame exactly. */
 .pricing__plan--featured {
-  padding-bottom: 25px;
+  padding: 29px 25px 26px;
+}
+
+/* Moving highlight (2s cycle, see Pricing.jsx): 2px Primary frame + glow drawn over the card */
+.pricing__plan::after {
+  content: '';
+  position: absolute;
+  inset: 0;
   border: 2px solid var(--rrd-primary);
+  border-radius: inherit;
   box-shadow: 0 8px 24px rgba(18, 111, 186, 0.12);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.pricing__plan.is-active::after {
+  opacity: 1;
 }
 
 .pricing__badge {
   position: absolute;
+  z-index: 1; /* above the moving highlight frame */
   top: -10px;
   left: 50%;
   transform: translateX(-50%);

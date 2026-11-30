@@ -27,6 +27,8 @@
   display: block;
   width: 100%;
   max-width: 340px; /* rendered 1:1 with the 340×214 source — no resampling */
+  aspect-ratio: 340 / 214;
+  object-fit: cover; /* demo articles reuse images of other proportions */
   height: 214px;
   object-fit: cover;
   border-radius: var(--radius-control);

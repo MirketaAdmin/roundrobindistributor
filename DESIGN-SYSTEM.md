@@ -959,3 +959,27 @@ In `src/assets/thank-you/`, re-created with `python -I scripts/extract-thank-you
 |---|---|
 | < 1024 | Body line break released |
 | < 640 | Headline 36/44; body 16/26; buttons full width, stacked |
+
+## 31. Home updates from the client's revised homepage frame (2026-11-30)
+
+**Source:** the revised homepage PNG (1284×9890, 2px side borders). It contains the old "Fairness, Speed, and Control" section (y1802–2909) followed by the approved redesign (y2911–3619). The redesign replaces the old section, and the frame's other sections are unchanged. The Home section table in §§3–5 describes the previous Pillars and Heritage. Where the two disagree, this section wins.
+
+### 31.1 Fairness, Speed, and Control (Pillars) — 709px (was 1108)
+
+| Part | Details |
+|---|---|
+| Heading | Unchanged (same offsets as before) |
+| Cards | 3 × 373×457 on `#f2f9fe` (Surface), gap 25, r24, padding 24/25/26; 48px below the subtitle; cards stretch to the tallest |
+| Card head | 47px `#e3f2fc` tile (r10) with the Scale / Gauge / Sliders glyph, 10px gap, 22/30 600 title on two drawn lines, vertically centred on the tile |
+| Items | Green check-circle glyph + 15/20 600 title + 14/20 `#476274` body (tracking 0.2px), 17px apart; the first item sits 25px below the head |
+| Read More | 14/700 `#005695` + 16px down arrow (gap 8), 16px below the last item, following the content |
+
+**Behaviour:** the cards show their first 4 / 3 / 3 items, as drawn. "Read More" reveals the rest of the approved items (Fairness: Open-Record Limits; Speed: Every Inbound Channel; Control: One-Click Team Management, Any Salesforce Object, Works With What You Have) and becomes "Read Less" with the arrow turned up. That expanded state is not drawn, so its label is our choice. Both states are fully keyboard accessible (`aria-expanded`, `aria-controls`).
+
+**Copy:** two punctuation changes follow the frame: "schedules including part-time…" (no comma) and "…that lead?”, you have the answer." The drawn line breaks are encoded as `\n` and apply at ≥1200px only.
+
+**Assets:** `src/assets/icons/pillar-{fairness,speed,control,check,read-more}.png`, alpha recovered by `scripts/extract-home-v2-assets.py`.
+
+### 31.2 14+ Years (Heritage) — image only
+
+The right-hand partner card (logo, "Salesforce Partner Ecosystem" and caption) is replaced by the drawn illustration: 466×429 lossless WebP inside a 1px `#d9eaf6` frame, r24 (468×431 overall), 59px from the section top and bottom. The section stays 549px. The text, checklist and layout are unchanged. The card's title and caption no longer appear in the frame and have been removed from the data. Asset: `src/assets/images/heritage-illustration.webp`.

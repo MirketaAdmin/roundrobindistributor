@@ -1,12 +1,11 @@
 import { useState } from 'react';
-import { ARTICLE } from '../../../../data/article.js';
 import thumbUp from '../../../../assets/article/icon-thumb-up.png';
 import thumbDown from '../../../../assets/article/icon-thumb-down.png';
 import './ArticleFeedback.css';
 
 /* "Was this helpful?" bar. The vote is kept on the page only — no feedback endpoint exists yet. */
-export default function ArticleFeedback() {
-  const { feedback, hashtags } = ARTICLE;
+export default function ArticleFeedback({ article }) {
+  const { feedback, hashtags } = article;
   const [vote, setVote] = useState(null);
   const toggle = (value) => setVote((current) => (current === value ? null : value));
 

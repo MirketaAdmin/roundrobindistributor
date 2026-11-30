@@ -1,16 +1,7 @@
 import Icon from '../Icon/Icon.jsx';
 import SmartLink from '../SmartLink/SmartLink.jsx';
-import { ARTICLE_LINKS } from '../../config/links.js';
-import imgOmni from '../../assets/images/article-omni-channel-alternative.webp';
-import imgLead from '../../assets/images/article-lead-distribution.webp';
-import imgPractices from '../../assets/images/article-round-robin-best-practices.webp';
+import { articleHref } from '../../data/articles.js';
 import './ArticleCard.css';
-
-const ARTICLE_IMAGES = {
-  'omni-channel-alternative': imgOmni,
-  'lead-distribution': imgLead,
-  'round-robin-best-practices': imgPractices,
-};
 
 /** Insight article card (Home Insights section and the Insights page). Rendered inside an `.article-grid` list. */
 export default function ArticleCard({ article }) {
@@ -18,7 +9,7 @@ export default function ArticleCard({ article }) {
     <li className="article-card">
       <article className="article-card__inner">
         <img
-          src={ARTICLE_IMAGES[article.id]}
+          src={article.image}
           alt=""
           width="340"
           height="214"
@@ -45,7 +36,7 @@ export default function ArticleCard({ article }) {
             </span>
           </span>
           <SmartLink
-            href={ARTICLE_LINKS[article.id]}
+            to={articleHref(article.id)}
             className="article-card__read"
             aria-label={`Read more: ${article.title}`}
           >

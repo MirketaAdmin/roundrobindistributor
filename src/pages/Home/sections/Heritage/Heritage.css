@@ -1,4 +1,5 @@
-/* Measured: copy column ~650px; partner card 468×289 (#f0f3ff, 1px border), vertically centred. */
+/* Measured (client's 14+ Years PNG): copy column ~650px; illustration 468×430, square corners, its 1px edge
+   is part of the image; 60px below the section top and 59px above its bottom. */
 .heritage {
   padding: 60px 0 66px;
   background: var(--rrd-white);
@@ -67,34 +68,14 @@
   color: var(--rrd-primary-pressed);
 }
 
-.heritage__card {
-  padding: 48px 40px 36px;
-  border: 1px solid var(--rrd-border);
-  border-radius: var(--radius-2xl);
-  background: var(--rrd-lavender-card);
-  text-align: center;
+.heritage__visual {
+  margin: 0;
 }
 
-.heritage__logo {
+.heritage__image {
   display: block;
-  width: 128px;
-  height: 105px;
-  margin: 0 auto;
-}
-
-.heritage__card-title {
-  margin-top: 27px;
-  font-size: var(--fs-h5);
-  font-weight: 600;
-  line-height: 26px;
-  color: var(--rrd-heading);
-}
-
-.heritage__card-body {
-  margin-top: 4px;
-  font-size: var(--fs-body);
-  line-height: 20px;
-  color: var(--rrd-text);
+  width: 100%;
+  height: auto;
 }
 
 @media (max-width: 1199px) {
@@ -102,7 +83,7 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .heritage__card {
+  .heritage__visual {
     max-width: 468px;
   }
 }
@@ -125,8 +106,8 @@
     min-height: 549px;
   }
 
-  .heritage__card {
+  .heritage__visual {
     align-self: start;
-    margin-top: 70px; /* card top sits 130px below the section top */
+    margin-bottom: -7px; /* 60px below the section top, 59px above its bottom (549px section) */
   }
 }

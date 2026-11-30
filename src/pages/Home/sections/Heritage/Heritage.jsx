@@ -1,7 +1,7 @@
 import Icon from '../../../../components/Icon/Icon.jsx';
 import { SECTION_IDS } from '../../../../config/links.js';
 import { HERITAGE } from '../../../../data/home.js';
-import logoLarge from '../../../../assets/logos/rrd-logo-large.png';
+import illustration from '../../../../assets/images/heritage-illustration.webp';
 import './Heritage.css';
 
 export default function Heritage() {
@@ -24,18 +24,17 @@ export default function Heritage() {
           </ul>
         </div>
 
-        <div className="heritage__card">
+        {/* Updated frame: the partner card is replaced by this illustration */}
+        <figure className="heritage__visual">
           <img
-            src={logoLarge}
-            alt="Round Robin Distributor logo"
-            width="128"
-            height="105"
+            src={illustration}
+            alt={HERITAGE.illustrationAlt}
+            width="468"
+            height="430"
             loading="lazy"
-            className="heritage__logo"
+            className="heritage__image"
           />
-          <h3 className="heritage__card-title">{HERITAGE.card.title}</h3>
-          <p className="heritage__card-body">{HERITAGE.card.body}</p>
-        </div>
+        </figure>
       </div>
     </section>
   );

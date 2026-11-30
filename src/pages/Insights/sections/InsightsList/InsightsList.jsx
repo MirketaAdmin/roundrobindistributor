@@ -4,21 +4,21 @@ import prevIcon from '../../../../assets/insights/icon-pager-prev.png';
 import nextIcon from '../../../../assets/insights/icon-pager-next.png';
 import './InsightsList.css';
 
-/* Page numbers as drawn: 1 2 3 … last. Pages other than the current one are disabled
-   until the real article list exists (client decision). */
-function pageItems(totalPages) {
+/* Page buttons as drawn: up to 4 pages in full, otherwise 1 2 3 … last (current page kept visible). */
+function pageItems(totalPages, page) {
   if (totalPages <= 4) return Array.from({ length: totalPages }, (_, i) => i + 1);
-  return [1, 2, 3, 'gap', totalPages];
+  const head = page <= 3 ? [1, 2, 3] : [1, 'gap-a', page];
+  return [...head, 'gap', totalPages].filter((v, i, a) => a.indexOf(v) === i);
 }
 
-export default function InsightsList({ cards, showPagination, totalPages }) {
+export default function InsightsList({ cards, page, totalPages, onPage }) {
   return (
-    <section className="insights-list" data-qa="insights-list" aria-label="Insight articles">
+    <section id="insights-results" className="insights-list" data-qa="insights-list" aria-label="Insight articles">
       <div className="container">
         {cards.length > 0 ? (
           <ul className="article-grid insights-list__grid">
-            {cards.map((article, index) => (
-              <ArticleCard key={`${article.id}-${index}`} article={article} />
+            {cards.map((article) => (
+              <ArticleCard key={article.id} article={article} />
             ))}
           </ul>
         ) : (
@@ -27,29 +27,44 @@ export default function InsightsList({ cards, showPagination, totalPages }) {
           </p>
         )}
 
-        {showPagination && (
+        {totalPages > 1 && (
           <nav className="pager" aria-label="Insights pages">
-            <span className="pager__step" aria-disabled="true" title="Previous page">
-              <img src={prevIcon} alt="Previous page" width="18" height="18" />
-            </span>
-            {pageItems(totalPages).map((item) =>
-              item === 'gap' ? (
-                <span key="gap" className="pager__gap" aria-hidden="true">
+            <button
+              type="button"
+              className="pager__step"
+              aria-label="Previous page"
+              disabled={page === 1}
+              onClick={() => onPage(page - 1)}
+            >
+              <img src={prevIcon} alt="" width="18" height="18" />
+            </button>
+            {pageItems(totalPages, page).map((item) =>
+              typeof item === 'string' ? (
+                <span key={item} className="pager__gap" aria-hidden="true">
                   …
                 </span>
-              ) : item === 1 ? (
-                <span key={item} className="pager__page is-current" aria-current="page">
-                  {item}
-                </span>
               ) : (
-                <span key={item} className="pager__page" aria-disabled="true" title="More articles coming soon">
+                <button
+                  key={item}
+                  type="button"
+                  className={`pager__page${item === page ? ' is-current' : ''}`}
+                  aria-current={item === page ? 'page' : undefined}
+                  aria-label={`Page ${item}`}
+                  onClick={() => item !== page && onPage(item)}
+                >
                   {item}
-                </span>
+                </button>
               ),
             )}
-            <span className="pager__step" aria-disabled="true" title="Next page">
-              <img src={nextIcon} alt="Next page" width="18" height="18" />
-            </span>
+            <button
+              type="button"
+              className="pager__step"
+              aria-label="Next page"
+              disabled={page === totalPages}
+              onClick={() => onPage(page + 1)}
+            >
+              <img src={nextIcon} alt="" width="18" height="18" />
+            </button>
           </nav>
         )}
       </div>

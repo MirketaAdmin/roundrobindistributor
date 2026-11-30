@@ -2,11 +2,10 @@ import { useMemo, useState } from 'react';
 import SEO from '../../components/SEO/SEO.jsx';
 import { ROUTES } from '../../config/links.js';
 import { ARTICLES } from '../../data/articles.js';
-import { ARTICLE_TOPICS, LISTING } from '../../data/insights.js';
+import { LISTING } from '../../data/insights.js';
+import { scrollToId } from '../../utils/scroll.js';
 import InsightsHero from './sections/InsightsHero/InsightsHero.jsx';
 import InsightsList from './sections/InsightsList/InsightsList.jsx';
-
-const BY_ID = Object.fromEntries(ARTICLES.map((article) => [article.id, article]));
 
 function matches(article, query) {
   if (!query) return true;
@@ -18,25 +17,38 @@ function matches(article, query) {
     .every((term) => haystack.includes(term));
 }
 
-// Section order follows the Insights Figma frame.
+// Section order follows the Insights Figma frame. Every card opens its article page.
 export default function Insights() {
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState('all');
   const [sort, setSort] = useState('recent');
+  const [page, setPage] = useState(1);
 
-  const cards = useMemo(
+  const filtered = useMemo(
     () =>
-      LISTING.cards
-        .map((id) => BY_ID[id])
-        .filter((article) => category === 'all' || ARTICLE_TOPICS[article.id]?.includes(category))
-        .filter((article) => matches(article, query.trim())),
-    // "Recent" is the only sort in the design; the placeholder listing is already in that order.
+      ARTICLES.filter((article) => category === 'all' || article.topics.includes(category)).filter((article) =>
+        matches(article, query.trim()),
+      ),
+    // "Recent" is the only sort in the design; ARTICLES is already in that order.
     [query, category],
   );
 
-  const filtered = category !== 'all' || query.trim() !== '';
-  const totalCount = LISTING.placeholder ? LISTING.designTotalCount : ARTICLES.length;
-  const totalPages = LISTING.placeholder ? LISTING.designTotalPages : Math.ceil(ARTICLES.length / LISTING.pageSize);
+  const totalPages = Math.max(1, Math.ceil(filtered.length / LISTING.pageSize));
+  const current = Math.min(page, totalPages);
+  const cards = filtered.slice((current - 1) * LISTING.pageSize, current * LISTING.pageSize);
+
+  const onQuery = (value) => {
+    setQuery(value);
+    setPage(1);
+  };
+  const onCategory = (value) => {
+    setCategory(value);
+    setPage(1);
+  };
+  const onPage = (next) => {
+    setPage(next);
+    scrollToId('insights-results');
+  };
 
   return (
     <main id="main">
@@ -47,14 +59,14 @@ export default function Insights() {
       />
       <InsightsHero
         query={query}
-        onQuery={setQuery}
+        onQuery={onQuery}
         category={category}
-        onCategory={setCategory}
+        onCategory={onCategory}
         sort={sort}
         onSort={setSort}
-        totalCount={totalCount}
+        totalCount={ARTICLES.length}
       />
-      <InsightsList cards={cards} showPagination={!filtered} totalPages={totalPages} />
+      <InsightsList cards={cards} page={current} totalPages={totalPages} onPage={onPage} />
     </main>
   );
 }

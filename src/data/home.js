@@ -73,50 +73,61 @@ export const PROBLEMS = {
 export const PILLARS = {
   title: 'Fairness, Speed, and Control, Built Into Every Assignment',
   subtitle: 'Configure distribution around your business rules, team capacity, and comp plans.',
+  // Redesigned cards (client's updated homepage frame): each card shows its first `visible` items;
+  // "Read More" reveals the rest of the approved items below. "\n" marks a drawn line break
+  // (applied at ≥1200px, where the cards have the drawn width; text reflows normally below).
+  readMore: 'Read More',
+  readLess: 'Read Less', // expanded-state label: the expanded card is not drawn in the frame
   columns: [
     {
       label: 'Pillar A',
-      title: 'Fairness: Every Rep Gets a Fair Shot',
+      title: 'Fairness: Every Rep\nGets a Fair Shot',
       tone: 'blue',
+      icon: 'fairness',
+      visible: 4,
       items: [
-        { title: 'Round Robin Without Cherry-Picking', body: 'Distribute records evenly across active team members.' },
-        { title: 'Weighted Allocation', body: 'Give senior reps or top closers a larger share, on purpose, and on record.' },
-        { title: 'Caps by Hour, Day, or 30 Days', body: 'Prevent overload and spread opportunity so more reps can hit quota.' },
-        { title: 'PTO Catch-Up', body: 'Compensate reps for days off so they don’t lose their share of the pipeline.' },
+        { title: 'Round Robin Without Cherry-Picking', body: 'Distribute records evenly across active\nteam members.' },
+        { title: 'Weighted Allocation', body: 'Give senior reps or top closers a larger\nshare, on purpose, and on record.' },
+        { title: 'Caps by Hour, Day, or 30 Days', body: 'Prevent overload and spread opportunity so\nmore reps can hit quota.' },
+        { title: 'PTO Catch-Up', body: 'Compensate reps for days off so they don’t\nlose their share of the pipeline.' },
         { title: 'Open-Record Limits', body: 'Pause new assignments when a rep already has too many open leads or cases.' },
       ],
     },
     {
       label: 'Pillar B',
-      title: 'Speed: Nothing Sits Waiting',
+      title: 'Speed: Nothing Sits\nWaiting',
       tone: 'green',
+      icon: 'speed',
+      visible: 3,
       items: [
         {
           title: 'Speed-to-Lead Reassignment',
-          body: 'If a rep doesn’t respond within your window, five minutes, for example, the record moves to the next rep in line, and the non-responder is skipped.',
+          body: 'If a rep doesn’t respond within your window,\nfive minutes, for example, the record moves\nto the next rep in line, and the non-\nresponder is skipped.',
         },
         {
           title: 'Automated Distribution from Queues',
-          body: 'Clear overnight backlogs and unassigned records automatically, without manual routing.',
+          body: 'Clear overnight backlogs and unassigned\nrecords automatically, without manual\nrouting.',
         },
-        { title: 'Priority Case Routing', body: 'Send urgent cases to the best-suited available agents first.' },
+        { title: 'Priority Case Routing', body: 'Send urgent cases to the best-suited\navailable agents first.' },
         { title: 'Every Inbound Channel', body: 'Distribute leads and cases arriving from chat, web, and phone.' },
       ],
     },
     {
       label: 'Pillar C',
-      title: 'Control: Rules You Set, Results You Can Explain',
+      title: 'Control: Rules You Set,\nResults You Can Explain',
       tone: 'slate',
+      icon: 'control',
+      visible: 3,
       items: [
         {
           title: 'Criteria & Relationship Routing',
-          body: 'Route by region, company type, product, past account relationships, or any field.',
+          body: 'Route by region, company type,\nproduct, past account relationships, or\nany field.',
         },
         {
           title: 'Schedules, Time Zones & Holidays',
-          body: 'Team- and person-level schedules, including part-time and half-day, so records only go to people who are working.',
+          body: 'Team- and person-level schedules\nincluding part-time and half-day, so\nrecords only go to people who are\nworking.',
         },
-        { title: 'Full Audit Trail', body: 'When a rep asks, “Why did she get that lead?” you have the answer.' },
+        { title: 'Full Audit Trail', body: 'When a rep asks, “Why did she get that\nlead?”, you have the answer.' },
         {
           title: 'One-Click Team Management',
           body: 'Activate or deactivate teams, and when a rep leaves, move their entire book to another team in one click.',
@@ -179,10 +190,7 @@ export const HERITAGE = {
     'Standard and custom Salesforce objects',
     'Used by Salesforce consulting partners as an open-platform solution',
   ],
-  card: {
-    title: 'Salesforce Partner Ecosystem',
-    body: 'Deployable directly within Sales Cloud, Service Cloud, Financial Services Cloud, and Health Cloud.',
-  },
+  illustrationAlt: 'Round Robin Distributor routing leads, cases and records to sales assignment, service routing and support distribution',
 };
 
 export const STEPS = {
@@ -275,7 +283,7 @@ export const INSIGHTS = {
   eyebrow: 'Insights',
   title: 'Insights for Salesforce Sales and Service Leaders',
   seeAll: 'See all insights',
-  articles: ARTICLES,
+  articles: ARTICLES.slice(0, 3), // the three drawn cards; the full list lives on /insights
 };
 
 export const CONTACT = {
