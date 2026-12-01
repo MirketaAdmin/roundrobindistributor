@@ -129,8 +129,8 @@ ok('Pricing "See Pricing" opens the AppExchange listing', (await h.getAttribute(
 ok('Comparison "Read: … vs. Omni-Channel" opens its article', (await h.getAttribute('.comparison__link', 'href')) === '/insights/round-robin-distribution-better-alternative-to-omni-channel');
 ok('Home insight "Read more" links open article pages', (await h.$$eval('.insights .article-card__read', (as) => as.map((a) => a.getAttribute('href')))).every((href) => href && href.startsWith('/insights/')));
 const plays = await h.$$eval('.ratings__play', (bs) => bs.map((b) => b.disabled));
-ok('video buttons disabled until URLs are supplied', plays.length === 3 && plays.every(Boolean));
-ok('video dialog closed by default', !(await h.$eval('dialog.video-modal', (d) => d.open)));
+ok('"Video Demos & Walkthroughs" removed (client request)', plays.length === 0 && !(await h.isVisible('text=Video Demos & Walkthroughs')));
+ok('no video player left on the page', (await h.$$('dialog.video-modal')).length === 0);
 
 // Fairness, Speed, and Control cards (updated frame): 4 / 3 / 3 items shown, "Read More" reveals the rest
 const shownItems = await h.$$eval('.pillars__card', (cards) => cards.map((c) => [...c.querySelectorAll('.pillars__item')].filter((li) => li.offsetParent !== null).length).join());

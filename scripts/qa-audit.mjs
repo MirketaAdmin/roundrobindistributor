@@ -142,7 +142,6 @@ await d.goto(BASE + '/about-us', { waitUntil: 'networkidle' });
 await hoverCheck('pending "Explore Mirketa"', '.team__explore', 'color', { expectChange: false });
 ok('pending CTAs show a not-allowed cursor', (await style(d, '.team__explore', 'cursor')) === 'not-allowed');
 await d.goto(BASE + '/', { waitUntil: 'networkidle' });
-ok('disabled video buttons are real disabled buttons', await d.$$eval('.ratings__play', (bs) => bs.every((bt) => bt.disabled)));
 
 // ---------- 4. Keyboard focus ----------
 await d.goto(BASE + '/', { waitUntil: 'networkidle' });

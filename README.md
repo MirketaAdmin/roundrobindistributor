@@ -52,7 +52,6 @@ src/
     IconTile                 40 | 44px tinted icon tiles
     Icon                     approved lucide-react icons + raster icons recovered from the reference
     HashLink, SmartLink      in-page links / links whose URL may not be configured yet
-    VideoModal               accessible <dialog> video player
     ContactSection           "See Round Robin Distributor in Action" + inquiry form (Home, About);
                              InquiryForm (+ InquiryForm.css) is also used on its own by the Contact page and the
                              article sidebar (`fields` / `className` props)

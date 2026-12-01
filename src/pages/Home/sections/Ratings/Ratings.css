@@ -1,4 +1,4 @@
-/* Measured: 4 stat cards 280×148 (#f2f9fe); testimonial 1168×190 (#f0f3ff, r24); 3 video cards 369×306. */
+/* Measured: 4 stat cards 280×148 (#f2f9fe); testimonial 1168×190 (#f0f3ff, r24). Video block removed (client, 2026-12-01). */
 .ratings {
   padding: 57px 0 58px;
   background: var(--rrd-white);
@@ -129,81 +129,6 @@
   height: 16px;
 }
 
-.ratings__videos-title {
-  margin-top: 44px;
-  font-size: var(--fs-h4);
-  font-weight: 600;
-  line-height: var(--lh-h4);
-  color: var(--rrd-heading);
-}
-
-.ratings__videos {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 31px;
-  margin: 16px 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.ratings__video {
-  overflow: hidden;
-  border-radius: var(--radius-card);
-  background: var(--rrd-surface);
-}
-
-.ratings__thumb {
-  display: grid;
-  place-items: center;
-  height: 175px;
-  background: var(--rrd-thumb);
-}
-
-.ratings__play {
-  display: grid;
-  place-items: center;
-  width: 56px;
-  height: 56px;
-  padding: 0 0 0 3px;
-  border: 0;
-  border-radius: var(--radius-pill);
-  background: var(--rrd-white);
-  box-shadow: var(--elevation-card);
-  color: var(--rrd-primary-pressed);
-  cursor: pointer;
-}
-
-.ratings__play:disabled {
-  cursor: not-allowed;
-}
-
-.ratings__play:not(:disabled):hover {
-  background: var(--rrd-surface); /* subtle fill change (was a scale effect) */
-}
-
-.ratings__play-icon {
-  width: 18px;
-  height: 18px;
-}
-
-.ratings__video-body {
-  padding: 18px 20px 18px;
-}
-
-.ratings__video-title {
-  font-size: var(--fs-h5);
-  font-weight: 600;
-  line-height: 24px;
-  color: var(--rrd-heading);
-}
-
-.ratings__video-text {
-  margin-top: 7px;
-  font-size: var(--fs-body);
-  line-height: 20px;
-  color: var(--rrd-text-slate);
-}
-
 @media (max-width: 1023px) {
   .ratings__stats {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -216,11 +141,6 @@
 .ratings__testimonial {
     flex-direction: column;
     align-items: flex-start;
-  }
-
-  .ratings__videos {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 24px;
   }
 }
 

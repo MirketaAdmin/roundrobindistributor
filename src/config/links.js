@@ -29,13 +29,6 @@ export const articlePath = (slug) => `${ROUTES.insights}/${slug}`;
 
 /* Article URLs: see articleHref() in src/data/articles.js (/insights/<slug>). */
 
-/* Video URLs (YouTube/Vimeo embed URL or .mp4), keyed by the video id in src/data/home.js */
-export const VIDEO_LINKS = {
-  'customer-testimonial': null,
-  'product-walkthrough': null,
-  'queue-routing-demo': null,
-};
-
 /* Inquiry form → Salesforce Web-to-Lead (client-supplied form, 2026-11-23). The form posts as plain HTML;
    Salesforce redirects to `retURL` afterwards. reCAPTCHA v2 is required by the org (`captcha_settings`). */
 export const WEB_TO_LEAD = {

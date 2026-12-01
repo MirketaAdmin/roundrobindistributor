@@ -30,7 +30,6 @@
 .article-card__inner,
 .pricing__plan,
 .support-card,
-.ratings__video,
 .latest-featured {
   transition: box-shadow var(--ease-ui), border-color var(--ease-ui);
 }
@@ -74,7 +73,6 @@ a.team__explore,
   /* Cards: minimal elevation only — none of these cards is itself a link */
   .article-card__inner:hover,
   .support-card:hover,
-  .ratings__video:hover,
   .latest-featured:hover {
     box-shadow: 0 6px 18px rgba(7, 28, 54, 0.08);
   }

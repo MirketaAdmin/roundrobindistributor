@@ -1,14 +1,11 @@
-import { useCallback, useState } from 'react';
 import Button from '../../../../components/Button/Button.jsx';
 import Icon from '../../../../components/Icon/Icon.jsx';
-import VideoModal from '../../../../components/VideoModal/VideoModal.jsx';
-import { EXTERNAL_LINKS, VIDEO_LINKS } from '../../../../config/links.js';
+import { EXTERNAL_LINKS } from '../../../../config/links.js';
 import { RATINGS } from '../../../../data/home.js';
 import './Ratings.css';
 
+// "Video Demos & Walkthroughs" removed at the client's request (2026-12-01).
 export default function Ratings() {
-  const [activeVideo, setActiveVideo] = useState(null);
-  const closeVideo = useCallback(() => setActiveVideo(null), []);
   const { testimonial } = RATINGS;
 
   return (
@@ -59,34 +56,7 @@ export default function Ratings() {
           </Button>
         </figure>
 
-        <h3 className="ratings__videos-title">{RATINGS.videosTitle}</h3>
-        <ul className="ratings__videos">
-          {RATINGS.videos.map((video) => {
-            const url = VIDEO_LINKS[video.id];
-            return (
-              <li key={video.id} className="ratings__video">
-                <div className="ratings__thumb">
-                  <button
-                    type="button"
-                    className="ratings__play"
-                    aria-label={`Play video: ${video.title}`}
-                    disabled={!url}
-                    title={url ? undefined : 'Video link not configured yet'}
-                    onClick={() => setActiveVideo({ title: video.title, url })}
-                  >
-                    <Icon name="Play" className="ratings__play-icon" fill="currentColor" />
-                  </button>
-                </div>
-                <div className="ratings__video-body">
-                  <h4 className="ratings__video-title">{video.title}</h4>
-                  <p className="ratings__video-text">{video.body}</p>
-                </div>
-              </li>
-            );
-          })}
-        </ul>
       </div>
-      <VideoModal video={activeVideo} onClose={closeVideo} />
     </section>
   );
 }

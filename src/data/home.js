@@ -221,24 +221,6 @@ export const RATINGS = {
     author: 'Trent Linton',
     role: '(Verified AppExchange Reviewer)',
   },
-  videosTitle: 'Video Demos & Walkthroughs',
-  videos: [
-    {
-      id: 'customer-testimonial',
-      title: 'Customer Testimonial',
-      body: 'Watch how top teams resolve morning backlogs with RRD.',
-    },
-    {
-      id: 'product-walkthrough',
-      title: 'RRD Product Walkthrough & Setup',
-      body: 'Complete interface tour: configuring weighted round robin rules.',
-    },
-    {
-      id: 'queue-routing-demo',
-      title: 'Advanced Salesforce Queue & Lead Routing Demo',
-      body: 'High-volume distribution, SLA timers, and custom objects.',
-    },
-  ],
 };
 
 export const PRICING = {
