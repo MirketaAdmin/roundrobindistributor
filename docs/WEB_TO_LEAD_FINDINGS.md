@@ -2,6 +2,8 @@
 
 **Date:** 1 Dec 2026
 **Org:** `00Dd0000000hivg` (the same org as the Elixir EHR and Mirketa websites)
+**Update 1 Dec 2026:** the form follows the client's second snippet (commit `d4b6483`, live). That snippet still carries site key `6Lc-Ei4u…`, which Google still rejects as "Invalid key type" on www.roundrobindistributor.com.
+
 **Status:** **WEBSITE SIDE CLEAR – NEW reCAPTCHA KEY PAIR REQUIRED.** No Lead can be created until the key below is replaced. No test Lead was sent to production.
 
 **For:** the RRD web team, the Salesforce admin of org `00Dd0000000hivg`, and the owner of the Google reCAPTCHA key.
@@ -41,10 +43,10 @@ The site key in the supplied Web-to-Lead snippet, `6Lc-Ei4uAAAAAI_0LQW8LNmWOrHui
 | `oid` | `00Dd0000000hivg` |
 | `captcha_settings` | `{"keyname":"roundrobindistributor","fallback":"true","orgId":"00Dd0000000hivg","ts":"<13-digit ms>"}` |
 | Site key | `6Lc-Ei4u…` (**to be replaced**) |
-| `retURL` | `<current origin>/thank-you/` (the snippet had `http://roundrobindistributor.com/thank-you/`) |
+| `retURL` | `<current origin>/thank-you`; on production this is `https://www.roundrobindistributor.com/thank-you`, as in the 1 Dec snippet |
 | `lead_source` | `Web`. Elixir and Mirketa send the same value, so RRD Leads cannot be told apart. See the recommendation in section 5. |
-| Fields | `first_name` (40), `last_name` (80), `email` (80), `mobile` (40, the "Phone" field), `company` (40), `description` |
-| Not sent | The second "Company" field (Home/Contact) and "Salesforce Edition" (article sidebar). Neither has a Web-to-Lead field yet. |
+| Fields | `first_name` (40), `last_name` (80), `email` (80), `company` (40), `description`, as in the 1 Dec snippet. The Phone field was removed at the client's request. |
+| Not sent | "Salesforce Edition" (article sidebar only); it has no Web-to-Lead field. The duplicate "Company" field was removed on 1 Dec. |
 
 No secret key is in the code or the build. Only the public site key appears.
 
