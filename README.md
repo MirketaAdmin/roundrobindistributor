@@ -16,6 +16,7 @@ React 19 + Vite 8 + React Router 7. Plain CSS with design tokens. The design ref
 | `node scripts/capture-sections.mjs <url> <out.png> [w]` | Full-page screenshot plus per-section bounding boxes |
 | `python -I scripts/extract-png-assets.py <homepage.png>` | Re-creates the Home raster assets cropped from the PNG design reference |
 | `python -I scripts/extract-home-v2-assets.py <homepage-v2.png>` | Re-creates the assets of the revised Home sections (pillar glyphs, 14+ Years illustration) from the revised homepage PNG |
+| `python -I scripts/make-favicons.py <rrd-icon.png>` | Re-creates the favicon set in `public/` (favicon.ico 16/32/48, 32px PNG, Apple touch 180, manifest icons 192/512) from the RRD app icon |
 | `python -I scripts/extract-about-assets.py <about.png>` | Re-creates the About raster assets (`src/assets/about/`) |
 | `python -I scripts/extract-contact-assets.py <contact.png>` | Re-creates the Contact icons (`src/assets/contact/`) |
 | `python -I scripts/extract-insights-assets.py <insights.png>` | Re-creates the Insights glyphs (`src/assets/insights/`) |
