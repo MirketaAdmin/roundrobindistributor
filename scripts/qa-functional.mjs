@@ -147,10 +147,11 @@ ok('"14+ Years" shows the new illustration', await h.$eval('.heritage__image', (
 // Inquiry form
 await h.click('.inquiry__submit');
 const invalid = await h.$$eval('.inquiry [aria-invalid="true"]', (els) => els.map((el) => el.dataset.field));
-ok('empty submit flags all 6 required fields', invalid.length === 6, invalid.join(','));
+ok('empty submit flags all 5 required fields (duplicate Company removed)', invalid.length === 5, invalid.join(','));
 ok('focus moves to first invalid field', (await h.evaluate(() => document.activeElement.dataset.field)) === 'first_name');
-ok('error messages rendered', (await h.$$('.inquiry__field .inquiry__error')).length === 6);
-const fill = { first_name: 'Jane', last_name: 'Doe', email: 'not-an-email', mobile: '+1 (555) 000-0000', company: 'Acme', company_secondary: 'Acme' };
+ok('error messages rendered', (await h.$$('.inquiry__field .inquiry__error')).length === 5);
+ok('form has exactly one Company field', (await h.$$('.inquiry [data-field="company"]')).length === 1 && (await h.$$('.inquiry [data-field="company_secondary"]')).length === 0);
+const fill = { first_name: 'Jane', last_name: 'Doe', email: 'not-an-email', mobile: '+1 (555) 000-0000', company: 'Acme' };
 for (const [field, value] of Object.entries(fill)) await h.fill(`.inquiry [data-field="${field}"]`, value);
 await h.click('.inquiry__submit');
 ok('invalid email rejected', (await h.$$eval('.inquiry [aria-invalid="true"]', (els) => els.map((el) => el.dataset.field))).join() === 'email');
@@ -244,7 +245,7 @@ ok('FAQ: re-opens with keyboard', (await triggers.nth(0).getAttribute('aria-expa
 await triggers.nth(1).click({ force: true }); // aria-disabled: verify the click does nothing
 ok('FAQ: items without a supplied answer stay closed (aria-disabled)', (await triggers.nth(1).getAttribute('aria-expanded')) === 'false' && (await triggers.nth(1).getAttribute('aria-disabled')) === 'true');
 await cp.click('.consult .inquiry__submit');
-ok('Contact form validates (6 required fields flagged)', (await cp.$$('.consult [aria-invalid="true"]')).length === 6);
+ok('Contact form validates (5 required fields flagged)', (await cp.$$('.consult [aria-invalid="true"]')).length === 5);
 await cp.click('.breadcrumb__home');
 ok('Contact breadcrumb "Home" returns to /', new URL(cp.url()).pathname === '/');
 await cp.goto(BASE + '/contact-us', { waitUntil: 'networkidle' });
@@ -414,7 +415,7 @@ await lp.waitForURL('**/contact-us');
 ok('"Contact page" link in section 08 opens /contact-us', new URL(lp.url()).pathname === '/contact-us');
 await lp.goto(BASE + '/privacy-policy-and-terms', { waitUntil: 'networkidle' });
 await lp.click('.legal-page .contact .inquiry__submit');
-ok('Legal contact form validates (6 required fields flagged)', (await lp.$$('.legal-page .contact [aria-invalid="true"]')).length === 6);
+ok('Legal contact form validates (5 required fields flagged)', (await lp.$$('.legal-page .contact [aria-invalid="true"]')).length === 5);
 await lp.click('.breadcrumb__home');
 ok('Legal breadcrumb "Home" returns to /', new URL(lp.url()).pathname === '/');
 await lp.goto(BASE + '/privacy-policy-and-terms', { waitUntil: 'networkidle' });
@@ -458,7 +459,7 @@ await sp.waitForTimeout(900);
 ok('card link scrolls to its category and sets the hash', new URL(sp.url()).hash === '#support-troubleshooting'
   && Math.abs(await landed(sp, '#support-troubleshooting')) <= 2);
 await sp.click('.contact .inquiry__submit');
-ok('Support contact form validates (6 required fields flagged)', (await sp.$$('.contact [aria-invalid="true"]')).length === 6);
+ok('Support contact form validates (5 required fields flagged)', (await sp.$$('.contact [aria-invalid="true"]')).length === 5);
 await sp.click('.breadcrumb__home');
 ok('Support breadcrumb "Home" returns to /', new URL(sp.url()).pathname === '/');
 await sp.goto(BASE + '/support', { waitUntil: 'networkidle' });
@@ -496,7 +497,7 @@ await fp.route('https://webto.salesforce.com/**', async (route) => {
 await fp.goto(BASE + '/contact-us', { waitUntil: 'networkidle' });
 const retURL = await fp.getAttribute('form.inquiry [name=retURL]', 'value');
 ok('retURL points at this site\'s Thank You page', retURL === `${new URL(BASE).origin}/thank-you/`, retURL);
-for (const [field, value] of Object.entries({ first_name: 'Jane', last_name: 'Doe', email: 'jane.doe@company.com', mobile: '+1 555 000 0000', company: 'Acme', company_secondary: 'Acme' })) {
+for (const [field, value] of Object.entries({ first_name: 'Jane', last_name: 'Doe', email: 'jane.doe@company.com', mobile: '+1 555 000 0000', company: 'Acme' })) {
   await fp.fill(`.inquiry [data-field="${field}"]`, value);
 }
 await fp.waitForSelector('.inquiry__captcha iframe', { timeout: 10000 }).catch(() => {});
@@ -511,7 +512,7 @@ ok('double click sends exactly one POST', posts === 1, `posts=${posts}`);
 posts = 0;
 failNext = true;
 await fp.goto(BASE + '/contact-us', { waitUntil: 'networkidle' });
-for (const [field, value] of Object.entries({ first_name: 'Jane', last_name: 'Doe', email: 'jane.doe@company.com', mobile: '+1 555 000 0000', company: 'Acme', company_secondary: 'Acme' })) {
+for (const [field, value] of Object.entries({ first_name: 'Jane', last_name: 'Doe', email: 'jane.doe@company.com', mobile: '+1 555 000 0000', company: 'Acme' })) {
   await fp.fill(`.inquiry [data-field="${field}"]`, value);
 }
 await fp.waitForSelector('.inquiry__captcha iframe', { timeout: 10000 }).catch(() => {});
@@ -566,7 +567,7 @@ await rb.route('https://www.google.com/recaptcha/**', (route) => route.abort());
 await rb.route('https://www.gstatic.com/recaptcha/**', (route) => route.abort());
 await rb.route('https://webto.salesforce.com/**', (route) => { blockedPosts += 1; return route.abort(); });
 await rb.goto(BASE + '/contact-us', { waitUntil: 'networkidle' });
-for (const [field, value] of Object.entries({ first_name: 'Jane', last_name: 'Doe', email: 'jane.doe@company.com', mobile: '+1 555 000 0000', company: 'Acme', company_secondary: 'Acme' })) {
+for (const [field, value] of Object.entries({ first_name: 'Jane', last_name: 'Doe', email: 'jane.doe@company.com', mobile: '+1 555 000 0000', company: 'Acme' })) {
   await rb.fill(`.inquiry [data-field="${field}"]`, value);
 }
 await rb.click('.inquiry__submit');

@@ -300,15 +300,13 @@ export const CONTACT = {
     body: 'Direct technical evaluation with a Salesforce solutions engineer.',
   },
   // `name` is the Salesforce Web-to-Lead field name; `maxLength` comes from the Web-to-Lead form.
-  // AWAITING CONFIRMATION: Figma shows "Company*" twice. The second field is rendered as drawn but has no
-  // Web-to-Lead field, so it is not submitted (`submit: false`).
+  // The Figma frame drew "Company*" twice; the duplicate was removed at the client's request (2026-12-01).
   fields: [
     { name: 'first_name', label: 'First Name', placeholder: 'Jane', type: 'text', autoComplete: 'given-name', maxLength: 40, required: true },
     { name: 'last_name', label: 'Last Name', placeholder: 'Doe', type: 'text', autoComplete: 'family-name', maxLength: 80, required: true },
     { name: 'email', label: 'Work Email', placeholder: 'jane.doe@company.com', type: 'email', autoComplete: 'email', maxLength: 80, required: true },
     { name: 'mobile', label: 'Phone', placeholder: '+1 (555) 000-0000', type: 'tel', autoComplete: 'tel', maxLength: 40, required: true },
     { name: 'company', label: 'Company', placeholder: 'Acme Corporation', type: 'text', autoComplete: 'organization', maxLength: 40, required: true },
-    { name: 'company_secondary', label: 'Company', placeholder: 'Acme Corporation', type: 'text', autoComplete: 'off', required: true, submit: false },
   ],
   message: {
     name: 'description',

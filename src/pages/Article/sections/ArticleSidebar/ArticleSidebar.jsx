@@ -19,8 +19,8 @@ import './ArticleSidebar.css';
 
 const THUMBS = { 1: thumb1, 2: thumb2, 3: thumb3 };
 const FEATURED = ARTICLES_BY_ID[LATEST_BLOGS.featuredId];
-// Contact form fields, with the sixth drawn as "Salesforce Edition" in this sidebar.
-const SIDEBAR_FIELDS = [...CONTACT.fields.slice(0, 5), SIDEBAR_INQUIRY.editionField];
+// The contact form's five fields, plus "Salesforce Edition" as drawn in this sidebar.
+const SIDEBAR_FIELDS = [...CONTACT.fields, SIDEBAR_INQUIRY.editionField];
 // Same copy as the Contact page card; this card wraps the body naturally (no hard break).
 const SANDBOX_BODY = CONSULT.sandbox.body.replace('\n', ' ');
 

@@ -142,11 +142,16 @@ export default function InquiryForm({ fields = CONTACT.fields, className = '' })
       </div>
 
       <div className="inquiry__grid">
-        {fields.map((field) => {
+        {fields.map((field, index) => {
           const id = fieldId(field.name);
           const error = errors[field.name];
+          // An odd field count leaves the last field alone on its row: let it span the full width.
+          const wide = fields.length % 2 === 1 && index === fields.length - 1;
           return (
-            <div key={field.name} className={`inquiry__field${error ? ' has-error' : ''}`}>
+            <div
+              key={field.name}
+              className={`inquiry__field${wide ? ' inquiry__field--full' : ''}${error ? ' has-error' : ''}`}
+            >
               <label htmlFor={id} className="inquiry__label">
                 {field.label}
                 {field.required && <span aria-hidden="true">*</span>}
