@@ -34,9 +34,9 @@ export const articlePath = (slug) => `${ROUTES.insights}/${slug}`;
 export const WEB_TO_LEAD = {
   action: 'https://webto.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8&orgId=00Dd0000000hivg',
   oid: '00Dd0000000hivg',
-  // Fallback only: the form sends `${window.location.origin}/thank-you/` so every deployment
-  // (production https, staging, local) returns to its own Thank You page.
-  retURL: 'https://roundrobindistributor.com/thank-you/',
+  // As in the client's snippet (2026-12-01). The form sends `${window.location.origin}/thank-you`, which is this
+  // URL on production and keeps staging/local deployments on their own Thank You page.
+  retURL: 'https://www.roundrobindistributor.com/thank-you',
   leadSource: 'Web',
   captchaSettings: { keyname: 'roundrobindistributor', fallback: 'true', orgId: '00Dd0000000hivg', ts: '' },
   recaptchaSiteKey: '6Lc-Ei4uAAAAAI_0LQW8LNmWOrHuiiEpUOo6KCZ4',

@@ -15,8 +15,8 @@ const CAPTCHA_UNAVAILABLE =
 /* Same approach as the Elixir EHR / Mirketa fixes (same Salesforce org): never post without a reCAPTCHA token —
    Salesforce silently drops such Leads. Give up waiting for the widget after 15 s. */
 const CAPTCHA_TIMEOUT_MS = 15000;
-/* Salesforce redirects here after a successful post (trailing slash as in the supplied snippet). */
-const returnUrl = () => (typeof window === 'undefined' ? WEB_TO_LEAD.retURL : `${window.location.origin}${ROUTES.thankYou}/`);
+/* Salesforce redirects here after a successful post (no trailing slash, as in the client's snippet). */
+const returnUrl = () => (typeof window === 'undefined' ? WEB_TO_LEAD.retURL : `${window.location.origin}${ROUTES.thankYou}`);
 
 /**
  * Inquiry form (Home, About, Contact Us, Legal, Support, article sidebar), styled as in the Figma frames.
