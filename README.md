@@ -35,7 +35,8 @@ src/
     About/                   `/about-us` — sections/ AboutHero, WhoWeAre, Ecosystem, Solutions, Team
     Contact/                 `/contact-us` — sections/ ContactHero, Consult (copy + inquiry form); shared Faq
     Insights/                `/insights` — InsightsHero (search, sort, topic chips), InsightsList (cards + pagination)
-    Article/                 `/insights/:slug` — ArticleContent, ArticleFeedback, ArticleSidebar (Latest Blogs,
+    Article/                 `/insights/:slug` — any article in src/data/articles.js (9; 8 with demo content in
+                             src/data/demoArticles.js). ArticleContent, ArticleFeedback, ArticleSidebar (Latest Blogs,
                              inquiry form, sandbox card); shared Faq. Unknown slugs render the 404
     Legal/                   `/privacy-policy-and-terms` — LegalHero (meta strip, trust cards), LegalDocument
                              (searchable Document Index + Privacy / Terms cards); shared ContactSection
@@ -91,5 +92,7 @@ Every inquiry form is a plain HTML `<form method="POST">` that posts straight to
 | Anything that will help us prepare | `description` |
 | hidden | `oid`, `retURL`, `lead_source=Web`, `captcha_settings` (timestamp refreshed every 500ms), `g-recaptcha-response` |
 | second "Company" (Home/Contact) and "Salesforce Edition" (article sidebar) | not submitted — no Web-to-Lead field yet |
+
+**Status and admin runbook:** [docs/WEB_TO_LEAD_FINDINGS.md](docs/WEB_TO_LEAD_FINDINGS.md). The supplied reCAPTCHA key is not a v2 Checkbox key, so a new key pair is required before Leads can arrive.
 
 Script only adds inline validation (the POST is blocked while a field is invalid or the reCAPTCHA is unticked) and renders the reCAPTCHA v2 checkbox (`utils/recaptcha.js`). The 304×78 widget is not in the Figma frames; it sits between the message field and the submit row and makes each form card 94px taller.

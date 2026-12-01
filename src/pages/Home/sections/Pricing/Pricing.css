@@ -51,7 +51,7 @@
 .pricing__plan::after {
   content: '';
   position: absolute;
-  inset: 0;
+  inset: -1px; /* positioned from the padding box: -1px reaches the card's outer (border) edge */
   border: 2px solid var(--rrd-primary);
   border-radius: inherit;
   box-shadow: 0 8px 24px rgba(18, 111, 186, 0.12);
@@ -67,7 +67,7 @@
 .pricing__badge {
   position: absolute;
   z-index: 1; /* above the moving highlight frame */
-  top: -10px;
+  top: -9px; /* from the padding box: the featured card's base border is 1px (was 2px with top -10) */
   left: 50%;
   transform: translateX(-50%);
   height: 19px;

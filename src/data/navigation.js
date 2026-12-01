@@ -5,8 +5,8 @@ export const PRIMARY_NAV = [
   { label: 'About RRD', to: ROUTES.about },
   { label: 'Features', to: sectionHref('features') },
   { label: 'Pricing', to: sectionHref('pricing') },
-  // Client-confirmed: Support routes to the inquiry form for now.
-  { label: 'Support', to: sectionHref('contact') },
+  // Client (2026-12-01): Support opens the Support page (was the Home inquiry form).
+  { label: 'Support', to: ROUTES.support },
   { label: 'Insights', to: ROUTES.insights },
 ];
 

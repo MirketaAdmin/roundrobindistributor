@@ -353,7 +353,7 @@ export const FOOTER = {
         { label: 'About RRD', to: ROUTES.about },
         { label: 'Insights', to: ROUTES.insights },
         { label: 'Contact', to: ROUTES.contact },
-        { label: 'Support', to: sectionHref('contact') },
+        { label: 'Support', to: ROUTES.support },
         { label: 'Privacy Policy and T&C', to: ROUTES.legal },
       ],
     },

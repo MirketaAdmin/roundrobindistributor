@@ -122,7 +122,12 @@ await settle(h);
 ok('footer "RRD vs. Native Tools" scrolls to #comparison', Math.abs(await landed(h, '#comparison')) <= 2);
 
 const pending = await h.$$eval('.is-pending', (els) => els.map((el) => ({ t: el.textContent.trim(), href: el.getAttribute('href'), d: el.getAttribute('aria-disabled') })));
-ok(`unconfigured destinations marked unavailable (${pending.length})`, pending.length > 0 && pending.every((p) => p.href === null && p.d === 'true'), pending.map((p) => p.t).join(' | '));
+ok(`unconfigured destinations marked unavailable (${pending.length})`, pending.every((p) => p.href === null && p.d === 'true'), pending.map((p) => p.t).join(' | '));
+const appx = await h.$$eval('a[href*="appexchange.salesforce.com"]', (as) => as.map((a) => [a.getAttribute('href'), a.target, a.rel]));
+ok(`AppExchange buttons open the listing in a new tab (${appx.length})`, appx.length >= 3 && appx.every(([href, target, rel]) => href === 'https://appexchange.salesforce.com/appxListingDetail?listingId=a0N3000000DpgwTEAR' && target === '_blank' && rel.includes('noopener')));
+ok('Pricing "See Pricing" opens the AppExchange listing', (await h.getAttribute('.pricing__actions .btn >> nth=0', 'href')) === 'https://appexchange.salesforce.com/appxListingDetail?listingId=a0N3000000DpgwTEAR');
+ok('Comparison "Read: … vs. Omni-Channel" opens its article', (await h.getAttribute('.comparison__link', 'href')) === '/insights/round-robin-distribution-better-alternative-to-omni-channel');
+ok('Home insight "Read more" links open article pages', (await h.$$eval('.insights .article-card__read', (as) => as.map((a) => a.getAttribute('href')))).every((href) => href && href.startsWith('/insights/')));
 const plays = await h.$$eval('.ratings__play', (bs) => bs.map((b) => b.disabled));
 ok('video buttons disabled until URLs are supplied', plays.length === 3 && plays.every(Boolean));
 ok('video dialog closed by default', !(await h.$eval('dialog.video-modal', (d) => d.open)));
@@ -137,7 +142,7 @@ ok('"Read More" reveals the remaining Fairness item (Open-Record Limits)', (awai
   && (await h.isVisible('.pillars__card >> nth=0 >> text=Open-Record Limits')) && (await more.textContent()).trim() === 'Read Less');
 await more.press('Enter');
 ok('"Read Less" collapses again (keyboard)', (await more.getAttribute('aria-expanded')) === 'false' && !(await h.isVisible('.pillars__card >> nth=0 >> text=Open-Record Limits')));
-ok('"14+ Years" shows the new illustration', await h.$eval('.heritage__image', (img) => img.complete && img.naturalWidth === 466));
+ok('"14+ Years" shows the new illustration', await h.$eval('.heritage__image', (img) => img.complete && img.naturalWidth === 468 && img.naturalHeight === 430));
 
 // Inquiry form
 await h.click('.inquiry__submit');
@@ -229,7 +234,7 @@ ok(`all Contact images load (${await cp.$$eval('img', (i) => i.length)})`, broke
 const mailtos = await cp.$$eval('.contact-hero__email', (as) => as.map((x) => x.getAttribute('href')));
 ok('channel emails are mailto links', mailtos.join() === 'mailto:sales@roundrobindistributor.com,mailto:support@mirketa.com,mailto:partners@roundrobindistributor.com', mailtos.join());
 ok('Contact: no href="#" or empty hrefs', await cp.$$eval('a', (as) => as.every((x) => x.getAttribute('href') && x.getAttribute('href') !== '#')));
-ok('"Explore AppExchange Listing" marked unavailable until URL supplied', (await cp.getAttribute('.consult__sandbox-cta', 'aria-disabled')) === 'true');
+ok('"Explore AppExchange Listing" opens the AppExchange listing', (await cp.getAttribute('.consult__sandbox-cta', 'href')) === 'https://appexchange.salesforce.com/appxListingDetail?listingId=a0N3000000DpgwTEAR');
 const triggers = cp.locator('.faq__trigger');
 ok('FAQ: 6 questions, 2 open as designed', (await triggers.count()) === 6 && (await cp.$$('.faq__trigger[aria-expanded="true"]')).length === 2);
 await triggers.nth(0).click();
@@ -270,22 +275,36 @@ await ip.evaluate(async () => {
 const brokenI = await ip.$$eval('img', (imgs) => imgs.filter((i) => !(i.complete && i.naturalWidth > 0)).map((i) => i.getAttribute('src')));
 ok(`all Insights images load (${await ip.$$eval('img', (i) => i.length)})`, brokenI.length === 0, brokenI.join(', '));
 const cardCount = () => ip.$$eval('.insights-list .article-card', (els) => els.length);
-ok('6 cards and "All Insights 18" as designed', (await cardCount()) === 6 && (await ip.textContent('.insights-chip__count')) === '18');
-ok('pagination 1 2 3 … 12, page 1 current, others disabled', (await ip.$$eval('.pager__page', (els) => els.map((e) => e.textContent).join())) === '1,2,3,12'
-  && (await ip.getAttribute('.pager__page.is-current', 'aria-current')) === 'page'
-  && (await ip.$$eval('.pager__page[aria-disabled="true"]', (els) => els.length)) === 3);
+ok('page 1: 6 distinct cards, "All Insights 9"', (await cardCount()) === 6 && (await ip.textContent('.insights-chip__count')) === '9'
+  && new Set(await ip.$$eval('.insights-list .article-card__title', (h) => h.map((x) => x.textContent))).size === 6);
+ok('pagination 1 2, page 1 current', (await ip.$$eval('.pager__page', (els) => els.map((e) => e.textContent).join())) === '1,2'
+  && (await ip.getAttribute('.pager__page.is-current', 'aria-current')) === 'page' && (await ip.isDisabled('.pager__step[aria-label="Previous page"]')));
+await ip.click('.pager__page >> text=2');
+ok('page 2 shows the remaining 3 articles', (await cardCount()) === 3 && (await ip.getAttribute('.pager__page >> text=2', 'aria-current')) === 'page' && (await ip.isDisabled('.pager__step[aria-label="Next page"]')));
+await ip.click('.pager__step[aria-label="Previous page"]');
+ok('"previous" returns to page 1', (await cardCount()) === 6);
+const readMores = await ip.$$eval('.insights-list .article-card__read', (as) => as.map((a) => a.getAttribute('href')));
+ok('every card "Read more" opens an article page', readMores.every((href) => href && href.startsWith('/insights/')), readMores.join(' '));
 await ip.click('.insights-chip >> text=Workload & Rep Balancing');
-ok('chip filters cards (Workload → 2)', (await cardCount()) === 2 && (await ip.getAttribute('.insights-chip >> text=Workload & Rep Balancing', 'aria-pressed')) === 'true');
-ok('pagination hidden while filtering', !(await ip.isVisible('.pager')));
+ok('chip filters cards (Workload → 4)', (await cardCount()) === 4 && (await ip.getAttribute('.insights-chip >> text=Workload & Rep Balancing', 'aria-pressed')) === 'true');
+ok('pagination hidden when results fit one page', !(await ip.isVisible('.pager')));
 await ip.click('.insights-chip >> text=Speed-to-Lead & SLA');
-ok('chip with no articles shows empty state', (await cardCount()) === 0 && (await ip.isVisible('.insights-list__empty')));
+ok('chip filters cards (Speed-to-Lead & SLA → 2)', (await cardCount()) === 2);
 await ip.click('.insights-chip >> text=All Insights');
 await ip.keyboard.press('Control+k');
 ok('Ctrl+K focuses search', await ip.evaluate(() => document.activeElement?.classList.contains('insights-filter__input')));
 await ip.keyboard.type('omni');
-ok('search filters cards ("omni" → 2)', (await cardCount()) === 2);
+ok('search filters cards ("omni" → 1)', (await cardCount()) === 1);
+await ip.fill('.insights-filter__input', 'zzz');
+ok('no match shows the empty state', (await cardCount()) === 0 && (await ip.isVisible('.insights-list__empty')));
 await ip.fill('.insights-filter__input', '');
 ok('clearing search restores 6 cards + pagination', (await cardCount()) === 6 && (await ip.isVisible('.pager')));
+await ip.click('.insights-list .article-card__read >> nth=4');
+await ip.waitForSelector('.article-head__title');
+ok('card "Read more" opens the article page (Weighted vs Skill-Based Routing)', new URL(ip.url()).pathname === '/insights/weighted-vs-skill-based-routing'
+  && (await ip.textContent('h1')).includes('Weighted vs Skill-Based Routing'));
+await ip.goBack();
+await ip.waitForSelector('.insights-list');
 ok('Insights: no href="#" or empty hrefs', await ip.$$eval('a', (as) => as.every((x) => x.getAttribute('href') && x.getAttribute('href') !== '#')));
 await ip.click('.breadcrumb__home');
 ok('Insights breadcrumb "Home" returns to /', new URL(ip.url()).pathname === '/');
@@ -327,13 +346,14 @@ ok('feedback "Yes" toggles pressed state', (await ap.getAttribute('.article-feed
 await ap.click('.article-feedback__btn >> text=No');
 ok('feedback "No" replaces "Yes"', (await ap.getAttribute('.article-feedback__btn >> text=Yes', 'aria-pressed')) === 'false'
   && (await ap.getAttribute('.article-feedback__btn >> text=No', 'aria-pressed')) === 'true');
-ok('Latest Blogs: featured + 5 items; blog links pending (aria-disabled)', (await ap.$$('.latest-item')).length === 5
-  && (await ap.$$('.latest-item__title[aria-disabled="true"]')).length === 5 && (await ap.getAttribute('.latest-featured__link', 'aria-disabled')) === 'true');
+const latestLinks = await ap.$$eval('.latest-item__title, .latest-featured__link', (as) => as.map((a) => a.getAttribute('href')));
+ok('Latest Blogs: featured + 5 items, all linked to article pages', (await ap.$$('.latest-item')).length === 5
+  && latestLinks.length === 6 && latestLinks.every((href) => href && href.startsWith('/insights/')), latestLinks.join(' '));
 ok('sidebar form: 6th field is "Salesforce Edition" (optional)', (await ap.$$eval('.aside-inquiry .inquiry__label', (l) => l.map((x) => x.textContent).join('|'))).includes('Salesforce Edition|')
   && (await ap.getAttribute('.aside-inquiry input[data-field=salesforce_edition]', 'required')) === null);
 await ap.click('.aside-inquiry .inquiry__submit');
 ok('sidebar form validates (5 required fields flagged)', (await ap.$$('.aside-inquiry [aria-invalid="true"]')).length === 5);
-ok('sidebar "Explore AppExchange Listing" unavailable until URL supplied', (await ap.getAttribute('.aside-sandbox__cta', 'aria-disabled')) === 'true');
+ok('sidebar "Explore AppExchange Listing" opens the AppExchange listing', (await ap.getAttribute('.aside-sandbox__cta', 'href')) === 'https://appexchange.salesforce.com/appxListingDetail?listingId=a0N3000000DpgwTEAR');
 ok('Article FAQ: 6 questions, 2 open', (await ap.$$('.faq__trigger')).length === 6 && (await ap.$$('.faq__trigger[aria-expanded="true"]')).length === 2);
 await ap.click('.latest__all');
 await ap.waitForURL('**/insights');
@@ -404,12 +424,17 @@ for (const w of [320, 390, 768, 1024, 1280, 1440]) {
   ok(`Legal: no horizontal overflow @${w}`, !(await overflows(lp)));
 }
 
-// Support page (reached by URL for now: header/footer "Support" still go to Home #contact per the client)
+// Support page — header and footer "Support" open it (client, 2026-12-01)
 const sp = await b.newPage({ viewport: { width: 1280, height: 900 } });
 sp.on('console', (msg) => msg.type() === 'error' && errors.push('[support] ' + msg.text()));
 sp.on('pageerror', (e) => errors.push('[support] ' + e.message));
-await sp.goto(BASE + '/support', { waitUntil: 'networkidle' });
+await sp.goto(BASE + '/', { waitUntil: 'networkidle' });
+await sp.click('.site-header__link >> text=Support');
+await sp.waitForURL('**/support');
 await sp.waitForSelector('.support-hero');
+ok('header "Support" opens /support', new URL(sp.url()).pathname === '/support'
+  && (await sp.getAttribute('.site-header__link >> text=Support', 'aria-current')) === 'page');
+ok('footer "Support" opens /support', (await sp.getAttribute('.site-footer a >> text=Support', 'href')) === '/support');
 ok('Support h1 + document title', (await sp.textContent('h1')).replace(/\s+/g, ' ').trim() === 'We’re Here to Help You Get More from RRD.' && (await sp.title()).includes('Support'));
 const supportOrder = await sp.$$eval('main > section', (s) => s.map((el) => el.dataset.qa || el.className.split(' ')[0]).join(','));
 ok('Support section order matches Figma', supportOrder === 'support-hero,support-topics,contact', supportOrder);
@@ -417,14 +442,17 @@ const brokenS = await sp.$$eval('img', (imgs) => imgs.filter((i) => !(i.complete
 ok(`all Support images load (${await sp.$$eval('img', (i) => i.length)})`, brokenS.length === 0, brokenS.join(', '));
 ok('Support: no href="#" or empty hrefs', await sp.$$eval('a', (as) => as.every((x) => x.getAttribute('href') && x.getAttribute('href') !== '#')));
 const sq = sp.locator('.support-q__trigger');
-ok('Support: 12 questions, 1 open, 11 pending (aria-disabled)', (await sq.count()) === 12
-  && (await sp.$$('.support-q__trigger[aria-expanded="true"]')).length === 1 && (await sp.$$('.support-q__trigger[aria-disabled="true"]')).length === 11);
+ok('Support: 12 questions, 1 open as designed, every one answerable', (await sq.count()) === 12
+  && (await sp.$$('.support-q__trigger[aria-expanded="true"]')).length === 1 && (await sp.$$('.support-q__trigger[aria-disabled="true"]')).length === 0);
 await sq.nth(0).click();
 ok('Support: open answer collapses on click', (await sq.nth(0).getAttribute('aria-expanded')) === 'false' && !(await sp.isVisible('.support-q__answer')));
 await sq.nth(0).press('Enter');
 ok('Support: re-opens with keyboard', (await sq.nth(0).getAttribute('aria-expanded')) === 'true' && (await sp.isVisible('.support-q__answer')));
-await sq.nth(1).click({ force: true });
-ok('Support: questions without answers stay closed', (await sq.nth(1).getAttribute('aria-expanded')) === 'false');
+await sq.nth(1).click();
+ok('Support: a closed question opens its (demo) answer', (await sq.nth(1).getAttribute('aria-expanded')) === 'true'
+  && ((await sp.textContent('.support-q >> nth=1')) || '').includes('assignment criteria'));
+await sq.nth(11).click();
+ok('Support: last FAQ opens too', (await sq.nth(11).getAttribute('aria-expanded')) === 'true');
 await sp.click('.support-card__link >> text=Resolve Routing Issues');
 await sp.waitForTimeout(900);
 ok('card link scrolls to its category and sets the hash', new URL(sp.url()).hash === '#support-troubleshooting'
@@ -501,6 +529,69 @@ for (const w of [320, 390, 768, 1024, 1440]) {
   await tp.goto(BASE + '/thank-you', { waitUntil: 'networkidle' });
   ok(`Thank You: no horizontal overflow @${w}`, !(await overflows(tp)));
 }
+
+// Every insight has a working article page (demo content until approved copy arrives)
+const slugs = [
+  'round-robin-distribution-better-alternative-to-omni-channel',
+  'salesforce-lead-distribution-efficient-assignment',
+  'salesforce-round-robin-lead-assignment-best-practices',
+  'lead-assignment-rules-vs-round-robin-distributor',
+  'weighted-vs-skill-based-routing',
+  'eliminate-sla-breaches-in-service-cloud',
+  'managing-multi-timezone-teams-out-of-office-logic',
+  'automating-custom-object-distribution-in-salesforce',
+  'zero-egress-security-in-org-compliance-for-revops',
+];
+const ar = await b.newPage({ viewport: { width: 1280, height: 900 } });
+ar.on('pageerror', (e) => errors.push('[articles] ' + e.message));
+const articleIssues = [];
+for (const slugName of slugs) {
+  await ar.goto(BASE + '/insights/' + slugName, { waitUntil: 'networkidle' });
+  const okPage = await ar.isVisible('.article-head__title');
+  const imgs = await ar.$$eval('main img', (imgs) => imgs.filter((i) => i.loading !== 'lazy' && !(i.complete && i.naturalWidth > 0)).length);
+  const sections = await ar.$$eval('.article-gap', (g) => g.length);
+  if (!okPage || imgs || sections < 3) articleIssues.push(`${slugName}: page=${okPage} brokenImgs=${imgs} sections=${sections}`);
+}
+ok(`all ${slugs.length} article pages render with header image and sections`, articleIssues.length === 0, articleIssues.join(' | '));
+await ar.goto(BASE + '/insights/weighted-vs-skill-based-routing', { waitUntil: 'networkidle' });
+await ar.click('.latest-item__title >> nth=1');
+await ar.waitForURL('**/eliminate-sla-breaches-in-service-cloud');
+await ar.waitForFunction(() => document.querySelector('h1')?.textContent.includes('SLA Breaches'), null, { timeout: 5000 }).catch(() => {});
+ok('Latest Blogs link moves between articles', (await ar.textContent('h1')).includes('SLA Breaches'));
+
+// reCAPTCHA cannot load (blocked/offline): the form must not post without a token
+const rb = await b.newPage({ viewport: { width: 1280, height: 900 } });
+let blockedPosts = 0;
+await rb.route('https://www.google.com/recaptcha/**', (route) => route.abort());
+await rb.route('https://www.gstatic.com/recaptcha/**', (route) => route.abort());
+await rb.route('https://webto.salesforce.com/**', (route) => { blockedPosts += 1; return route.abort(); });
+await rb.goto(BASE + '/contact-us', { waitUntil: 'networkidle' });
+for (const [field, value] of Object.entries({ first_name: 'Jane', last_name: 'Doe', email: 'jane.doe@company.com', mobile: '+1 555 000 0000', company: 'Acme', company_secondary: 'Acme' })) {
+  await rb.fill(`.inquiry [data-field="${field}"]`, value);
+}
+await rb.click('.inquiry__submit');
+await rb.waitForTimeout(400);
+const rbMessage = (await rb.textContent('.inquiry__captcha')) || '';
+ok('reCAPTCHA unavailable → no POST, user told why', blockedPosts === 0 && /could not load|still loading/.test(rbMessage), rbMessage.trim());
+
+// Pricing: the highlight moves to the next plan every 2 s and pauses on hover
+const pr = await b.newPage({ viewport: { width: 1280, height: 900 } });
+await pr.goto(BASE + '/', { waitUntil: 'networkidle' });
+await pr.evaluate(() => document.getElementById('pricing').scrollIntoView({ behavior: 'instant' }));
+const activeIndex = () => pr.$$eval('.pricing__plan', (els) => els.findIndex((el) => el.classList.contains('is-active')));
+const start = await activeIndex();
+await pr.waitForTimeout(2300);
+const next = await activeIndex();
+ok('pricing highlight starts on the featured plan and moves after 2 s', start === 1 && next === 2, `${start} → ${next}`);
+await pr.hover('.pricing__plan >> nth=0');
+const held = await activeIndex();
+await pr.waitForTimeout(2300);
+ok('pricing highlight pauses while hovered', (await activeIndex()) === held);
+const rm = await b.newPage({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' });
+await rm.goto(BASE + '/', { waitUntil: 'networkidle' });
+await rm.evaluate(() => document.getElementById('pricing').scrollIntoView({ behavior: 'instant' }));
+await rm.waitForTimeout(2300);
+ok('pricing highlight stays on the featured plan for reduced-motion users', (await rm.$$eval('.pricing__plan', (els) => els.findIndex((el) => el.classList.contains('is-active')))) === 1);
 
 // 404
 await m.goto(BASE + '/does-not-exist', { waitUntil: 'networkidle' });

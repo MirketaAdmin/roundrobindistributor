@@ -94,7 +94,7 @@ for (const [sel, target] of [
   const off = await landed(d, target);
   ok(`Home CTA ${sel} → ${target}`, Math.abs(off) <= 2, `offset=${off}`);
 }
-ok('Pricing "See Pricing" disabled until its destination is supplied', (await d.getAttribute('.pricing__actions .btn >> nth=0', 'aria-disabled')) === 'true');
+ok('Pricing "See Pricing" opens the AppExchange listing (new tab)', (await d.getAttribute('.pricing__actions .btn >> nth=0', 'href')) === 'https://appexchange.salesforce.com/appxListingDetail?listingId=a0N3000000DpgwTEAR' && (await d.getAttribute('.pricing__actions .btn >> nth=0', 'target')) === '_blank');
 await d.click('.insights__all');
 await d.waitForURL('**/insights');
 ok('"See all insights" opens /insights', new URL(d.url()).pathname === '/insights');
@@ -133,11 +133,15 @@ await hoverCheck('hero "See Pricing"', '.hero .btn--secondary', 'boxShadow');
 await hoverCheck('pricing plan card', '.pricing__plan:not(.pricing__plan--featured)', 'boxShadow');
 await hoverCheck('insight card', '.insights .article-card__inner', 'boxShadow');
 await hoverCheck('footer link', 'a.site-footer__link', 'color');
-await hoverCheck('disabled "View on AppExchange" (pending URL)', '.contact__appexchange', 'backgroundColor', { expectChange: false });
-await hoverCheck('disabled insight "Read more"', '.insights .article-card__read', 'color', { expectChange: false });
+await hoverCheck('"View on AppExchange" (now linked)', '.contact__appexchange', 'backgroundColor');
+await hoverCheck('insight "Read more" (now linked)', '.insights .article-card__read', 'color');
 const durations = await d.$eval('.btn', (el) => getComputedStyle(el).transitionDuration);
 ok('button transitions are 150–250ms', durations.split(',').every((t) => { const ms = parseFloat(t) * 1000; return ms >= 150 && ms <= 250; }), durations);
-ok('disabled CTAs show a not-allowed cursor', (await style(d, '.contact__appexchange', 'cursor')) === 'not-allowed');
+// Destinations still pending (About "Explore Mirketa"): designed look, no hover reaction, not-allowed cursor
+await d.goto(BASE + '/about-us', { waitUntil: 'networkidle' });
+await hoverCheck('pending "Explore Mirketa"', '.team__explore', 'color', { expectChange: false });
+ok('pending CTAs show a not-allowed cursor', (await style(d, '.team__explore', 'cursor')) === 'not-allowed');
+await d.goto(BASE + '/', { waitUntil: 'networkidle' });
 ok('disabled video buttons are real disabled buttons', await d.$$eval('.ratings__play', (bs) => bs.every((bt) => bt.disabled)));
 
 // ---------- 4. Keyboard focus ----------

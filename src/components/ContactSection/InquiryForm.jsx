@@ -9,6 +9,12 @@ import './InquiryForm.css';
 
 const emptyValues = (fields) => Object.fromEntries([...fields, CONTACT.message].map((f) => [f.name, '']));
 const CAPTCHA_MESSAGE = 'Please confirm you are not a robot.';
+const CAPTCHA_LOADING = 'The security check is still loading. Please wait a moment, then submit again.';
+const CAPTCHA_UNAVAILABLE =
+  'The security check could not load, so the form cannot be sent. Please refresh the page, or email sales@roundrobindistributor.com.';
+/* Same approach as the Elixir EHR / Mirketa fixes (same Salesforce org): never post without a reCAPTCHA token —
+   Salesforce silently drops such Leads. Give up waiting for the widget after 15 s. */
+const CAPTCHA_TIMEOUT_MS = 15000;
 /* Salesforce redirects here after a successful post (trailing slash as in the supplied snippet). */
 const returnUrl = () => (typeof window === 'undefined' ? WEB_TO_LEAD.retURL : `${window.location.origin}${ROUTES.thankYou}/`);
 
@@ -27,6 +33,7 @@ export default function InquiryForm({ fields = CONTACT.fields, className = '' })
   const [errors, setErrors] = useState({});
   const [captchaError, setCaptchaError] = useState('');
   const [submitting, setSubmitting] = useState(false);
+  const [captchaState, setCaptchaState] = useState('loading'); // loading | ready | unavailable
 
   // Back/forward cache: if the user returns from Salesforce, make the form usable again.
   useEffect(() => {
@@ -42,19 +49,28 @@ export default function InquiryForm({ fields = CONTACT.fields, className = '' })
   // Render this form's reCAPTCHA widget (explicit mode: forms mount after route changes).
   useEffect(() => {
     let cancelled = false;
+    const timeout = setTimeout(() => {
+      if (!cancelled && widgetRef.current === null) setCaptchaState('unavailable');
+    }, CAPTCHA_TIMEOUT_MS);
     loadRecaptcha()
       .then((grecaptcha) => {
-        if (cancelled || !captchaRef.current || captchaRef.current.childElementCount) return;
-        widgetRef.current = grecaptcha.render(captchaRef.current, {
-          sitekey: WEB_TO_LEAD.recaptchaSiteKey,
-          callback: () => setCaptchaError(''),
-        });
+        if (cancelled || !captchaRef.current) return;
+        if (!captchaRef.current.childElementCount) {
+          widgetRef.current = grecaptcha.render(captchaRef.current, {
+            sitekey: WEB_TO_LEAD.recaptchaSiteKey,
+            callback: () => setCaptchaError(''),
+            'expired-callback': () => setCaptchaError(CAPTCHA_MESSAGE),
+          });
+        }
+        setCaptchaState('ready');
       })
       .catch(() => {
-        // Script blocked or offline: the org's captcha_settings use fallback, so the form still posts.
+        // Script blocked or offline: without a token Salesforce would drop the Lead, so the form must not post.
+        if (!cancelled) setCaptchaState('unavailable');
       });
     return () => {
       cancelled = true;
+      clearTimeout(timeout);
     };
   }, []);
 
@@ -88,10 +104,12 @@ export default function InquiryForm({ fields = CONTACT.fields, className = '' })
     const nextErrors = validateFields(fields, values);
     setErrors(nextErrors);
     const firstInvalid = Object.keys(nextErrors)[0];
-    const response = captchaResponse();
-    const captchaMissing = response !== null && !response;
-    setCaptchaError(captchaMissing ? CAPTCHA_MESSAGE : '');
-    if (firstInvalid || captchaMissing) {
+    let captchaMessage = '';
+    if (captchaState === 'unavailable') captchaMessage = CAPTCHA_UNAVAILABLE;
+    else if (captchaState === 'loading' || widgetRef.current === null) captchaMessage = CAPTCHA_LOADING;
+    else if (!captchaResponse()) captchaMessage = CAPTCHA_MESSAGE;
+    setCaptchaError(captchaMessage);
+    if (firstInvalid || captchaMessage) {
       event.preventDefault();
       if (firstInvalid) document.getElementById(fieldId(firstInvalid))?.focus();
       return;

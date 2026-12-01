@@ -886,7 +886,7 @@ In `src/assets/legal/`. Re-create them with `python -I scripts/extract-legal-ass
 
 ## 28. Support page (`/support`)
 
-**Source:** the Support PNG, 1280×3351. Header, the shared Contact section and the Footer render as on the other pages. The route was chosen by us; the header/footer "Support" links still go to the Home inquiry form (client decision) until the client says otherwise.
+**Source:** the Support PNG, 1280×3351. Header, the shared Contact section and the Footer render as on the other pages. The route was chosen by us. The header and footer "Support" links open it (since 2026-12-01).
 
 | Section | y range | Height | Content |
 |---|---|---|---|
@@ -898,7 +898,8 @@ In `src/assets/legal/`. Re-create them with `python -I scripts/extract-legal-ass
 ### 28.1 Behaviour and open items
 
 - Card links smooth-scroll to their category and set the URL hash.
-- Only "Adding multiple values in a criteria field?" has an answer in the design; the other 11 questions are `aria-disabled` until their answers are supplied (same pattern as the Contact FAQ).
+- Only "Adding multiple values in a criteria field?" has an answer in the design. Since 2026-12-01 the other 11 carry **demo answers** (`demo: true` in `src/data/support.js`, client instruction), so every question opens. The RRD product team must review them before launch.
+- **Navigation (2026-12-01):** the header and footer "Support" links open `/support` (they used to go to the Home inquiry form). The current page is marked with `aria-current` only, since no frame shows an active style.
 
 ### 28.2 Assets
 
@@ -983,3 +984,22 @@ In `src/assets/thank-you/`, re-created with `python -I scripts/extract-thank-you
 ### 31.2 14+ Years (Heritage) — image only
 
 The right-hand partner card (logo, "Salesforce Partner Ecosystem" and caption) is replaced by the drawn illustration: 466×429 lossless WebP inside a 1px `#d9eaf6` frame, r24 (468×431 overall), 59px from the section top and bottom. The section stays 549px. The text, checklist and layout are unchanged. The card's title and caption no longer appear in the frame and have been removed from the data. Asset: `src/assets/images/heritage-illustration.webp`.
+
+## 32. Functionality round (2026-12-01)
+
+- **14+ Years illustration:** replaced by the client's section PNG: 468×430, square corners, with its 1px edge part of the image, 60px below the section top. The section stays 549px.
+- **AppExchange:** every "View on AppExchange" / "Explore AppExchange Listing" button and the Pricing "See Pricing" button open `https://appexchange.salesforce.com/appxListingDetail?listingId=a0N3000000DpgwTEAR` in a new tab.
+- **Comparison "Read: Round Robin Distributor vs. Omni-Channel":** opens the Omni-Channel article page.
+- **Pricing highlight cycle (client request):**
+  - The 2px Primary frame and glow is now a moving highlight (`::after` overlay, so there is no layout shift).
+  - It starts on the featured plan, exactly as drawn, and moves to the next plan every 2 s in a loop.
+  - It pauses on hover or keyboard focus, runs only while Pricing is on screen and the tab is visible, and is off for reduced-motion users.
+  - The "Most Popular" badge stays on the featured plan.
+  - Screenshot comparisons capture with reduced motion (the designed resting state).
+- **Insights:**
+  - **Articles:** every card opens its article page (`/insights/<slug>`, rendered in the designed article layout). There are 9 articles: the designed one, plus 8 with **demo content** (`src/data/demoArticles.js`) until the approved copy arrives.
+  - **Listing:** uses the real list. Pagination works (6 per page, "1 2"), the "All Insights" count is real (9), and the topic chips filter on each article's `topics`.
+  - **Latest Blogs:** every item links to its article. The full titles are clipped to two lines as drawn. Items 4–5 show their article image where the frame has empty thumbnails.
+  - **Images:** demo articles reuse existing project images (cover-cropped). The three original card photos are only 340px wide, so their article headers are upscaled. Sharper originals are needed.
+- **Inquiry form:** never posts without a reCAPTCHA token. It shows a "still loading" message while the widget loads, and after a load error or 15 s a "could not load" message with the sales email. See `docs/WEB_TO_LEAD_FINDINGS.md`.
+
