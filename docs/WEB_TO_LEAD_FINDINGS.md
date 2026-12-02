@@ -22,6 +22,18 @@ The site key in the supplied Web-to-Lead snippet, `6Lc-Ei4uAAAAAI_0LQW8LNmWOrHui
 
 **Effect:** a visitor cannot tick the box, so no token exists. The form blocks the post, as it must. Salesforce drops any Web-to-Lead post that has no valid token, so sending one would only lose the Lead silently.
 
+### 1a. Key-pair diagnosis on the production domain (2 Dec 2026)
+
+The client's third snippet still carries site key `6Lc-Ei4u…` (key pair `roundrobindistributor`). It was tested on **www.roundrobindistributor.com** itself: a test path was intercepted in a sandboxed browser, so nothing was published and nothing was posted.
+
+| Rendered as | Google's answer | Meaning |
+|---|---|---|
+| v2 Checkbox (what Salesforce's snippet renders) | "ERROR for site owner: **Invalid key type**" | Not a v2 Checkbox key |
+| v2 Invisible | "ERROR for site owner: **Invalid domain for site key**" | Not registered for roundrobindistributor.com |
+| v3 (score) | Token issued | v3 checks the domain only on the server, so a token says nothing about validity |
+
+**Conclusion:** the Salesforce key pair `roundrobindistributor` holds a **v3 (or otherwise non-Checkbox) key that is not set up for this domain**. Salesforce Web-to-Lead only supports **reCAPTCHA v2 "I'm not a robot" Checkbox**. Regenerating the snippet in Salesforce cannot fix this, because it copies the same key. The fix is section 4, steps A–C: create a new v2 Checkbox key for `roundrobindistributor.com` and save its site key and secret together in that key pair.
+
 ## 2. Website checks against the Elixir and Mirketa fixes (same org)
 
 | Known cause of lost Leads | Where it was found | RRD |
@@ -45,7 +57,7 @@ The site key in the supplied Web-to-Lead snippet, `6Lc-Ei4uAAAAAI_0LQW8LNmWOrHui
 | Site key | `6Lc-Ei4u…` (**to be replaced**) |
 | `retURL` | `<current origin>/thank-you`; on production this is `https://www.roundrobindistributor.com/thank-you`, as in the 1 Dec snippet |
 | `lead_source` | `Web`. Elixir and Mirketa send the same value, so RRD Leads cannot be told apart. See the recommendation in section 5. |
-| Fields | `first_name` (40), `last_name` (80), `email` (80), `company` (40), `description`, as in the 1 Dec snippet. The Phone field was removed at the client's request. |
+| Fields | `first_name` (40), `last_name` (80), `email` (80), `mobile` (40, the "Phone" field), `company` (40), `description`, as in the client's latest snippet. Phone was removed on 1 Dec and restored on 2 Dec because the snippet includes Mobile again. |
 | Not sent | "Salesforce Edition" (article sidebar only); it has no Web-to-Lead field. The duplicate "Company" field was removed on 1 Dec. |
 
 No secret key is in the code or the build. Only the public site key appears.

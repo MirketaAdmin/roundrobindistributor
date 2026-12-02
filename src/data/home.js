@@ -283,12 +283,13 @@ export const CONTACT = {
   },
   // `name` is the Salesforce Web-to-Lead field name; `maxLength` comes from the Web-to-Lead form.
   // The Figma frame drew "Company*" twice; the duplicate was removed at the client's request (2026-12-01).
-  // Fields follow the client's Web-to-Lead snippet of 2026-12-01 (first_name, last_name, email, company,
-  // description); the designed Phone field was removed at the client's request.
+  // Fields follow the client's latest Web-to-Lead snippet (2026-12-01, third version): first_name, last_name,
+  // email, mobile, company, description. Phone ("mobile") is back because the snippet includes it again.
   fields: [
     { name: 'first_name', label: 'First Name', placeholder: 'Jane', type: 'text', autoComplete: 'given-name', maxLength: 40, required: true },
     { name: 'last_name', label: 'Last Name', placeholder: 'Doe', type: 'text', autoComplete: 'family-name', maxLength: 80, required: true },
     { name: 'email', label: 'Work Email', placeholder: 'jane.doe@company.com', type: 'email', autoComplete: 'email', maxLength: 80, required: true },
+    { name: 'mobile', label: 'Phone', placeholder: '+1 (555) 000-0000', type: 'tel', autoComplete: 'tel', maxLength: 40, required: true },
     { name: 'company', label: 'Company', placeholder: 'Acme Corporation', type: 'text', autoComplete: 'organization', maxLength: 40, required: true },
   ],
   message: {

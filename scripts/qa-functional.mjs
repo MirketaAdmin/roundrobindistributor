@@ -147,12 +147,12 @@ ok('"14+ Years" shows the new illustration', await h.$eval('.heritage__image', (
 // Inquiry form
 await h.click('.inquiry__submit');
 const invalid = await h.$$eval('.inquiry [aria-invalid="true"]', (els) => els.map((el) => el.dataset.field));
-ok('empty submit flags all 4 required fields (snippet fields: first/last name, email, company)', invalid.length === 4, invalid.join(','));
+ok('empty submit flags all 5 required fields (snippet: first/last name, email, mobile, company)', invalid.length === 5, invalid.join(','));
 ok('focus moves to first invalid field', (await h.evaluate(() => document.activeElement.dataset.field)) === 'first_name');
-ok('error messages rendered', (await h.$$('.inquiry__field .inquiry__error')).length === 4);
-ok('no Phone field (removed with the new snippet)', (await h.$$('.inquiry [data-field="mobile"]')).length === 0);
+ok('error messages rendered', (await h.$$('.inquiry__field .inquiry__error')).length === 5);
+ok('Phone field present and posted as mobile', (await h.getAttribute('.inquiry [data-field="mobile"]', 'name')) === 'mobile');
 ok('form has exactly one Company field', (await h.$$('.inquiry [data-field="company"]')).length === 1 && (await h.$$('.inquiry [data-field="company_secondary"]')).length === 0);
-const fill = { first_name: 'Jane', last_name: 'Doe', email: 'not-an-email', company: 'Acme' };
+const fill = { first_name: 'Jane', last_name: 'Doe', email: 'not-an-email', mobile: '+1 (555) 000-0000', company: 'Acme' };
 for (const [field, value] of Object.entries(fill)) await h.fill(`.inquiry [data-field="${field}"]`, value);
 await h.click('.inquiry__submit');
 ok('invalid email rejected', (await h.$$eval('.inquiry [aria-invalid="true"]', (els) => els.map((el) => el.dataset.field))).join() === 'email');
@@ -161,7 +161,7 @@ await h.fill('.inquiry [data-field="description"]', 'Team of 20 reps');
 ok('form posts to Salesforce Web-to-Lead', (await h.getAttribute('form.inquiry', 'action')).startsWith('https://webto.salesforce.com/servlet/servlet.WebToLead')
   && (await h.getAttribute('form.inquiry', 'method')).toUpperCase() === 'POST');
 const posted = await h.$$eval('form.inquiry [name]', (els) => els.map((el) => el.name).join(','));
-ok('Web-to-Lead field names + hidden fields', posted.startsWith('captcha_settings,oid,retURL,lead_source,first_name,last_name,email,company,description'), posted);
+ok('Web-to-Lead field names + hidden fields', posted.startsWith('captcha_settings,oid,retURL,lead_source,first_name,last_name,email,mobile,company,description'), posted);
 ok('hidden values match the Salesforce snippet', (await h.getAttribute('form.inquiry [name=oid]', 'value')) === '00Dd0000000hivg'
   && (await h.getAttribute('form.inquiry [name=lead_source]', 'value')) === 'Web'
   && JSON.parse(await h.inputValue('form.inquiry [name=captcha_settings]')).keyname === 'roundrobindistributor');
@@ -246,7 +246,7 @@ ok('FAQ: re-opens with keyboard', (await triggers.nth(0).getAttribute('aria-expa
 await triggers.nth(1).click({ force: true }); // aria-disabled: verify the click does nothing
 ok('FAQ: items without a supplied answer stay closed (aria-disabled)', (await triggers.nth(1).getAttribute('aria-expanded')) === 'false' && (await triggers.nth(1).getAttribute('aria-disabled')) === 'true');
 await cp.click('.consult .inquiry__submit');
-ok('Contact form validates (4 required fields flagged)', (await cp.$$('.consult [aria-invalid="true"]')).length === 4);
+ok('Contact form validates (5 required fields flagged)', (await cp.$$('.consult [aria-invalid="true"]')).length === 5);
 await cp.click('.breadcrumb__home');
 ok('Contact breadcrumb "Home" returns to /', new URL(cp.url()).pathname === '/');
 await cp.goto(BASE + '/contact-us', { waitUntil: 'networkidle' });
@@ -354,7 +354,7 @@ ok('Latest Blogs: featured + 5 items, all linked to article pages', (await ap.$$
 ok('sidebar form: 6th field is "Salesforce Edition" (optional)', (await ap.$$eval('.aside-inquiry .inquiry__label', (l) => l.map((x) => x.textContent).join('|'))).includes('Salesforce Edition|')
   && (await ap.getAttribute('.aside-inquiry input[data-field=salesforce_edition]', 'required')) === null);
 await ap.click('.aside-inquiry .inquiry__submit');
-ok('sidebar form validates (4 required fields flagged)', (await ap.$$('.aside-inquiry [aria-invalid="true"]')).length === 4);
+ok('sidebar form validates (5 required fields flagged)', (await ap.$$('.aside-inquiry [aria-invalid="true"]')).length === 5);
 ok('sidebar "Explore AppExchange Listing" opens the AppExchange listing', (await ap.getAttribute('.aside-sandbox__cta', 'href')) === 'https://appexchange.salesforce.com/appxListingDetail?listingId=a0N3000000DpgwTEAR');
 ok('Article FAQ: 6 questions, 2 open', (await ap.$$('.faq__trigger')).length === 6 && (await ap.$$('.faq__trigger[aria-expanded="true"]')).length === 2);
 await ap.click('.latest__all');
@@ -416,7 +416,7 @@ await lp.waitForURL('**/contact-us');
 ok('"Contact page" link in section 08 opens /contact-us', new URL(lp.url()).pathname === '/contact-us');
 await lp.goto(BASE + '/privacy-policy-and-terms', { waitUntil: 'networkidle' });
 await lp.click('.legal-page .contact .inquiry__submit');
-ok('Legal contact form validates (4 required fields flagged)', (await lp.$$('.legal-page .contact [aria-invalid="true"]')).length === 4);
+ok('Legal contact form validates (5 required fields flagged)', (await lp.$$('.legal-page .contact [aria-invalid="true"]')).length === 5);
 await lp.click('.breadcrumb__home');
 ok('Legal breadcrumb "Home" returns to /', new URL(lp.url()).pathname === '/');
 await lp.goto(BASE + '/privacy-policy-and-terms', { waitUntil: 'networkidle' });
@@ -460,7 +460,7 @@ await sp.waitForTimeout(900);
 ok('card link scrolls to its category and sets the hash', new URL(sp.url()).hash === '#support-troubleshooting'
   && Math.abs(await landed(sp, '#support-troubleshooting')) <= 2);
 await sp.click('.contact .inquiry__submit');
-ok('Support contact form validates (4 required fields flagged)', (await sp.$$('.contact [aria-invalid="true"]')).length === 4);
+ok('Support contact form validates (5 required fields flagged)', (await sp.$$('.contact [aria-invalid="true"]')).length === 5);
 await sp.click('.breadcrumb__home');
 ok('Support breadcrumb "Home" returns to /', new URL(sp.url()).pathname === '/');
 await sp.goto(BASE + '/support', { waitUntil: 'networkidle' });
@@ -498,7 +498,7 @@ await fp.route('https://webto.salesforce.com/**', async (route) => {
 await fp.goto(BASE + '/contact-us', { waitUntil: 'networkidle' });
 const retURL = await fp.getAttribute('form.inquiry [name=retURL]', 'value');
 ok('retURL points at this site\'s Thank You page (as in the snippet)', retURL === `${new URL(BASE).origin}/thank-you`, retURL);
-for (const [field, value] of Object.entries({ first_name: 'Jane', last_name: 'Doe', email: 'jane.doe@company.com', company: 'Acme' })) {
+for (const [field, value] of Object.entries({ first_name: 'Jane', last_name: 'Doe', email: 'jane.doe@company.com', mobile: '+1 555 000 0000', company: 'Acme' })) {
   await fp.fill(`.inquiry [data-field="${field}"]`, value);
 }
 await fp.waitForSelector('.inquiry__captcha iframe', { timeout: 10000 }).catch(() => {});
@@ -513,7 +513,7 @@ ok('double click sends exactly one POST', posts === 1, `posts=${posts}`);
 posts = 0;
 failNext = true;
 await fp.goto(BASE + '/contact-us', { waitUntil: 'networkidle' });
-for (const [field, value] of Object.entries({ first_name: 'Jane', last_name: 'Doe', email: 'jane.doe@company.com', company: 'Acme' })) {
+for (const [field, value] of Object.entries({ first_name: 'Jane', last_name: 'Doe', email: 'jane.doe@company.com', mobile: '+1 555 000 0000', company: 'Acme' })) {
   await fp.fill(`.inquiry [data-field="${field}"]`, value);
 }
 await fp.waitForSelector('.inquiry__captcha iframe', { timeout: 10000 }).catch(() => {});
@@ -568,7 +568,7 @@ await rb.route('https://www.google.com/recaptcha/**', (route) => route.abort());
 await rb.route('https://www.gstatic.com/recaptcha/**', (route) => route.abort());
 await rb.route('https://webto.salesforce.com/**', (route) => { blockedPosts += 1; return route.abort(); });
 await rb.goto(BASE + '/contact-us', { waitUntil: 'networkidle' });
-for (const [field, value] of Object.entries({ first_name: 'Jane', last_name: 'Doe', email: 'jane.doe@company.com', company: 'Acme' })) {
+for (const [field, value] of Object.entries({ first_name: 'Jane', last_name: 'Doe', email: 'jane.doe@company.com', mobile: '+1 555 000 0000', company: 'Acme' })) {
   await rb.fill(`.inquiry [data-field="${field}"]`, value);
 }
 await rb.click('.inquiry__submit');
