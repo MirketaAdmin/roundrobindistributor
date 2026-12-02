@@ -164,7 +164,7 @@ const posted = await h.$$eval('form.inquiry [name]', (els) => els.map((el) => el
 ok('Web-to-Lead field names + hidden fields', posted.startsWith('captcha_settings,oid,retURL,lead_source,first_name,last_name,email,mobile,company,description'), posted);
 ok('hidden values match the Salesforce snippet', (await h.getAttribute('form.inquiry [name=oid]', 'value')) === '00Dd0000000hivg'
   && (await h.getAttribute('form.inquiry [name=lead_source]', 'value')) === 'Web'
-  && JSON.parse(await h.inputValue('form.inquiry [name=captcha_settings]')).keyname === 'roundrobindistributor');
+  && JSON.parse(await h.inputValue('form.inquiry [name=captcha_settings]')).keyname === 'new_rrd_2027');
 await h.waitForSelector('.inquiry__captcha iframe', { timeout: 10000 }).catch(() => {});
 const captchaLoaded = (await h.$$('.inquiry__captcha iframe')).length > 0;
 await h.click('.inquiry__submit');

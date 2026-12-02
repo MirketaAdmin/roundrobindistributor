@@ -38,8 +38,8 @@ export const WEB_TO_LEAD = {
   // URL on production and keeps staging/local deployments on their own Thank You page.
   retURL: 'https://www.roundrobindistributor.com/thank-you',
   leadSource: 'Web',
-  captchaSettings: { keyname: 'roundrobindistributor', fallback: 'true', orgId: '00Dd0000000hivg', ts: '' },
-  recaptchaSiteKey: '6Lc-Ei4uAAAAAI_0LQW8LNmWOrHuiiEpUOo6KCZ4',
+  captchaSettings: { keyname: 'new_rrd_2027', fallback: 'true', orgId: '00Dd0000000hivg', ts: '' },
+  recaptchaSiteKey: '6Ley5DwuAAAAAFZYtwGdqR7nlQ2LT1FRFh2kdi2A',
 };
 
 /* Homepage section anchors. */

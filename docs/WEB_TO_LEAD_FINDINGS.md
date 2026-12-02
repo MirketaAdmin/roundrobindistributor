@@ -4,7 +4,17 @@
 **Org:** `00Dd0000000hivg` (the same org as the Elixir EHR and Mirketa websites)
 **Update 1 Dec 2026:** the form follows the client's second snippet (commit `d4b6483`, live). That snippet still carries site key `6Lc-Ei4u…`, which Google still rejects as "Invalid key type" on www.roundrobindistributor.com.
 
-**Status:** **WEBSITE SIDE CLEAR – NEW reCAPTCHA KEY PAIR REQUIRED.** No Lead can be created until the key below is replaced. No test Lead was sent to production.
+**Update 2 Dec 2026 – NEW KEY PAIR APPLIED:** the client's fourth snippet uses key pair **`new_rrd_2027`** with site key `6Ley5DwuAAAAAFZYtwGdqR7nlQ2LT1FRFh2kdi2A`. Tested on www.roundrobindistributor.com using the same sandbox method as §1a:
+
+| Test | Result |
+|---|---|
+| v2 Checkbox | Renders the normal **"I'm not a robot"** box, so it is a valid v2 Checkbox key for the domain ✔ |
+| v2 Invisible | "not enabled for the invisible captcha" (expected for a Checkbox key) |
+| v3 | No token (expected) |
+
+The form now sends `keyname: new_rrd_2027` with this site key. The fields are unchanged: first_name, last_name, email, mobile, company, description; `retURL` /thank-you; `lead_source` Web. Sections 1 and 1a below describe the old key, kept for history.
+
+**Status:** **KEY FIXED ON THE WEBSITE SIDE.** Lead creation still has to be confirmed with one approved live test (§4 E). That test also proves the secret key saved in the Salesforce pair `new_rrd_2027` matches this site key.
 
 **For:** the RRD web team, the Salesforce admin of org `00Dd0000000hivg`, and the owner of the Google reCAPTCHA key.
 
@@ -53,8 +63,8 @@ The client's third snippet still carries site key `6Lc-Ei4u…` (key pair `round
 |---|---|
 | Endpoint | `https://webto.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8&orgId=00Dd0000000hivg` |
 | `oid` | `00Dd0000000hivg` |
-| `captcha_settings` | `{"keyname":"roundrobindistributor","fallback":"true","orgId":"00Dd0000000hivg","ts":"<13-digit ms>"}` |
-| Site key | `6Lc-Ei4u…` (**to be replaced**) |
+| `captcha_settings` | `{"keyname":"new_rrd_2027","fallback":"true","orgId":"00Dd0000000hivg","ts":"<13-digit ms>"}` |
+| Site key | `6Ley5DwuAAAAAFZYtwGdqR7nlQ2LT1FRFh2kdi2A` (v2 Checkbox, verified 2 Dec) |
 | `retURL` | `<current origin>/thank-you`; on production this is `https://www.roundrobindistributor.com/thank-you`, as in the 1 Dec snippet |
 | `lead_source` | `Web`. Elixir and Mirketa send the same value, so RRD Leads cannot be told apart. See the recommendation in section 5. |
 | Fields | `first_name` (40), `last_name` (80), `email` (80), `mobile` (40, the "Phone" field), `company` (40), `description`, as in the client's latest snippet. Phone was removed on 1 Dec and restored on 2 Dec because the snippet includes Mobile again. |
